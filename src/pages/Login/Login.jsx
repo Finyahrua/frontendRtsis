@@ -11,7 +11,6 @@ import {
 } from "@mui/material";
 import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import logoIcon from "../../assets/images/logo.png";
 import "./Login.css";
 
@@ -35,7 +34,7 @@ const Login = () => {
   }, []);
 
   const handleSubmit = () => {
-    console.log("Submit logic");
+    window.location.replace("/dashboard");
   };
 
   return (

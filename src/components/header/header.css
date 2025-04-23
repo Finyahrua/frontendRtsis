@@ -1,0 +1,23 @@
+.header .left,
+.header .right {
+  display: flex;
+  align-items: center;
+}
+
+.header .user-details {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+@media screen and (max-width: 700px) {
+  .header .user-details {
+    display: none;
+  }
+}
+
+.header .user-details span {
+  margin: 0 5px;
+  font-size: 0.8rem;
+  color: #777;
+}
