@@ -1,0 +1,13 @@
+<svg width="1423" height="1012" viewBox="0 0 1423 1012" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 1012H1423V0H0L0 1012Z" fill="url(#paint0_angular_380_2550)" fill-opacity="0.3"/>
+<defs>
+<radialGradient id="paint0_angular_380_2550" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1057.8 434.445) rotate(-148.705) scale(1450.63 3120.26)">
+<stop stop-color="#D7AE57"/>
+<stop offset="0.0416638" stop-color="#D7AE57" stop-opacity="0.7"/>
+<stop offset="0.130206" stop-color="#D7AE57" stop-opacity="0.5"/>
+<stop offset="0.494336" stop-color="#D7AE57" stop-opacity="0.2"/>
+<stop offset="0.713543" stop-color="#D7AE57" stop-opacity="0.1"/>
+<stop offset="1" stop-color="#D7AE57" stop-opacity="0.15"/>
+</radialGradient>
+</defs>
+</svg>
