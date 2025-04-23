@@ -1,0 +1,74 @@
+/* eslint-disable no-unused-vars */
+import React from "react";
+import Login from "../pages/Login/Login";
+import GeneralLayout from "../layout/GeneralLayout";
+import Notfound from "./NotFound";
+import { Navigate, Route, Routes } from "react-router-dom";
+
+const AppRoutes = () => {
+  const publicRoute = ({
+    component: Component,
+    path,
+    layout: Layout,
+    ...props
+  }) => {
+    return (
+      <Route
+        path={path}
+        element={
+          <Layout>
+            <Component {...props} />
+          </Layout>
+        }
+      />
+    );
+  };
+
+  const privateRoute = ({
+    component: Component,
+    layout: Layout,
+    path,
+    ...props
+  }) => {
+    return (
+      <Route
+        path={path}
+        element={
+          <Layout>
+            <Component {...props} />
+          </Layout>
+        }
+      />
+    );
+  };
+
+  return (
+    <Routes>
+      {/* public routes */}
+      {privateRoute({
+        path: "/",
+        component: Login,
+        layout: GeneralLayout,
+      })}
+
+      {publicRoute({
+        path: "/login",
+        component: Login,
+        layout: GeneralLayout,
+      })}
+
+      {/* Not Found*/}
+      <Route
+        element={
+          <GeneralLayout>
+            <Notfound />
+          </GeneralLayout>
+        }
+        path="/404"
+      />
+      <Route path="*" element={<Navigate to="404" />} />
+    </Routes>
+  );
+};
+
+export default AppRoutes;
