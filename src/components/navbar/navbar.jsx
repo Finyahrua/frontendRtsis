@@ -7,7 +7,15 @@ import logo from "../../assets/images/logo.png";
 import AppMenuItem from "../appMenuItem/appMenuItem";
 
 //* icons
+import IconReports from "@mui/icons-material/Assessment";
+import CorporateFareIcon from "@mui/icons-material/CorporateFare";
+import IconRoles from "@mui/icons-material/FactCheck";
 import IconDashboard from "@mui/icons-material/GridViewRounded";
+import IconLogs from "@mui/icons-material/List";
+import IconPeople from "@mui/icons-material/People";
+import IconConfigurations from "@mui/icons-material/PermDataSetting";
+import IconAdministration from "@mui/icons-material/Settings";
+
 import "./navbar.css";
 
 // eslint-disable-next-line no-unused-vars
@@ -21,6 +29,28 @@ const Navbar = (props) => {
 
   const listNavItems = [
     { name: "Dashboard", link: "/dashboard", icon: <IconDashboard /> },
+    { name: "Reports", link: "/reports", icon: <IconReports /> },
+    {
+      name: "Administration",
+      link: "/administration",
+      icon: <IconAdministration />,
+      items: [
+        { name: "Users", link: "/users", icon: <IconPeople /> },
+        { name: "Roles", link: "/roles", icon: <IconRoles /> },
+        {
+          name: "Institutions",
+          link: "/institutions",
+          icon: <CorporateFareIcon />,
+        },
+        // { name: "Resources", link: "/resources", icon: <IconResources /> },
+        {
+          name: "Configurations",
+          link: "/configurations",
+          icon: <IconConfigurations />,
+        },
+        { name: "Logs", link: "/logs", icon: <IconLogs /> },
+      ],
+    },
   ];
 
   const NavMenu = () => {
@@ -39,7 +69,7 @@ const Navbar = (props) => {
     <div className={`navbar ${navbarVisibility ? "visible" : ""}`}>
       <div className="navbar-header">
         <img id="logo" src={logo} alt="BOT" />
-        <span id="title">{`{"SYSTEM NAME"}`}</span>
+        <span id="title">{`{"SYSTEM NAME INITIALS"}`}</span>
 
         <div className="navbar-close">
           <IconButton onClick={handleCloseNav}>

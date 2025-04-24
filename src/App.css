@@ -37,7 +37,7 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont,  "Poppins","Jost", "Segoe UI",
+  font-family: -apple-system, BlinkMacSystemFont, "Poppins", "Jost", "Segoe UI",
     "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
     "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -111,7 +111,7 @@ body {
 }
 
 .navbar:not(.visible) ~ .main-container .header {
-  width: 100%;
+  width: calc(100% - 40px);
 }
 
 #container-404 {

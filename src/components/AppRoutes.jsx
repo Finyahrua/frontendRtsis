@@ -6,6 +6,9 @@ import Notfound from "./NotFound";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import MainLayout from "../layout/MainLayout";
+import Reports from "../pages/Reports/ReportsList";
+import Users from "../pages/Users/UserList";
+
 
 const AppRoutes = () => {
   const publicRoute = ({
@@ -58,10 +61,21 @@ const AppRoutes = () => {
         component: Login,
         layout: GeneralLayout,
       })}
+
+      {privateRoute({
+        path: "/users",
+        layout: MainLayout,
+        component: Users,
+      })}
       {privateRoute({
         path: "/dashboard",
         component: Dashboard,
         layout: MainLayout,
+      })}
+      {privateRoute({
+        path: "/reports",
+        layout: MainLayout,
+        component: Reports,
       })}
 
       {/* Not Found*/}

@@ -1,0 +1,25 @@
+.empty-data-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0px;
+  min-height: 250px;
+  min-width: 400px;
+}
+
+.empty-data-container-200 {
+  height: 200px;
+}
+
+.empty-data-container-bg {
+  background-color: rgba(255, 255, 255, 0.659);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  box-shadow: 0px 2px 10px 3px rgba(100, 100, 100, 0.15);
+  border: 1px solid #e5e5e5;
+}
+
+.empty-data-container .text {
+  color: #999 !important;
+}
