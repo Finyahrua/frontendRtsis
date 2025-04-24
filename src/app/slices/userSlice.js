@@ -55,20 +55,23 @@ export const userSlice = createSliceWithThunks({
         },
 
         fulfilled: (state, { payload }) => {
-          const { status, data } = payload;
-          if (status === 200) {
-            let { status, data: respObj } = data;
-            if (status === "error") {
-              state.get.error = { message: respObj };
-            } else if (status === "success") {
-              state.get.list = respObj;
-            }
-          } else {
-            state.get.error = {
-              message: data?.message || "An error occurred",
-            };
-          }
+          //handle the states correctly on actual application
           state.get.status = "idle";
+          state.get.list = payload;
+          // const { status, data } = payload;
+          // if (status === 200) {
+          //   let { status, data: respObj } = data;
+          //   if (status === "error") {
+          //     state.get.error = { message: respObj };
+          //   } else if (status === "success") {
+          //     state.get.list = respObj;
+          //   }
+          // } else {
+          //   state.get.error = {
+          //     message: data?.message || "An error occurred",
+          //   };
+          // }
+          // state.get.status = "idle";
         },
       }
     ),

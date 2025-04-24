@@ -577,11 +577,11 @@ const AppDataTable = ({
             (currentPageNo - 1) * rowsPerPage + rowsPerPage
           )
           .map((item, index) => (
-            <>
-              <tr key={`tr-item-${index}`}>
+            <React.Fragment key={`fragment-${item.id || index}`}>
+              <tr key={`tr-item-${item.id || index}`}>
                 {visibleColumns.map((col, _index) => (
                   <td
-                    key={`td-row-${index}-col-${_index}`}
+                    key={`td-row-${item.id || index}-col-${_index}`}
                     className={
                       "text-align-" +
                       (col.hasOwnProperty("options")
@@ -594,19 +594,22 @@ const AppDataTable = ({
                 ))}
                 {BuildActions(index, item)}
               </tr>
-              <tr key={`tr-divider-${index}`}>
+              <tr key={`tr-divider-${item.id || index}`}>
                 <td
-                  key={`td-divider-${index}`}
+                  key={`td-divider-${item.id || index}`}
                   colSpan={
                     actions !== null || action !== null
                       ? visibleColumns.length + 1
                       : visibleColumns.length
                   }
                 >
-                  <div key={`tr-td-divider-${index}`} className="divider"></div>
+                  <div
+                    key={`tr-td-divider-${item.id || index}`}
+                    className="divider"
+                  ></div>
                 </td>
               </tr>
-            </>
+            </React.Fragment>
           ))}
       </tbody>
     );

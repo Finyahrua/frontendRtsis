@@ -26,10 +26,6 @@ const UserList = () => {
   })();
 
   const columns = [
-    // {
-    //   name: "USERNAME",
-    //   label: "Username",
-    // },
     {
       name: "EMAIL",
       label: "Email",

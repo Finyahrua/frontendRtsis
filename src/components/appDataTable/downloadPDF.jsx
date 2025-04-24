@@ -29,7 +29,7 @@ const DownloadPDFDataTable = ({
   isOpen,
   onClose,
 }) => {
-  const { activeSession } = useSelector(({ auth }) => auth);
+  // const { activeSession } = useSelector(({ auth }) => auth);
 
   const Table = ({ children }) => (
     <View
@@ -243,7 +243,7 @@ const DownloadPDFDataTable = ({
         <Page orientation="landscape" style={styles.padded}>
           <Image style={styles.imageLogo} src={logo} />
           <Text style={styles.title}>BANK OF TANZANIA</Text>
-          <Text style={styles.subtitle}>PRICE COMPARATOR</Text>
+          <Text style={styles.subtitle}>{`===SYSTEM NAME===`}</Text>
           <Table>
             <TableRowNoLine>
               <TableCell>
@@ -255,7 +255,7 @@ const DownloadPDFDataTable = ({
                 )}
               </TableCell>
               <TableCellRightAlign>
-                Run by: {activeSession.userId}
+                Run by: `{"activeSession?.user?.name "}`
               </TableCellRightAlign>
             </TableRowNoLine>
             <TableRowNoLine>
@@ -285,13 +285,6 @@ const DownloadPDFDataTable = ({
                 </TableCellSn>
                 {columns.map((col, colIndex) =>
                   (() => {
-                    // return (
-                    //   <TableCell key={`row-${rowIndex}-col-${colIndex}`}>
-                    //     {/* {row[col.name] ?? ""} */}
-                    //     {JSON.stringify(col?.options)}
-                    //   </TableCell>
-                    // );
-
                     if ((col?.options?.align || "left") === "center") {
                       return (
                         <TableCellCenterAlign
@@ -332,34 +325,9 @@ const DownloadPDFDataTable = ({
   };
 
   return (
-    // <PDFDownloadLink
-    //   style={styles.downloadLink}
-    //   document={<BuildPDF />}
-    //   fileName={`${fileName}.pdf`}
-    // >
-    //   {({ blob, url, loading, error }) => (
-    //     <>
-    //       {!loading && <div style={styles.downloadLink}>Download PDF</div>}
-    //       {loading && (
-    //         <div
-    //           style={{ width: "100px" }}
-    //           className="flex-row justify-content-center align-items-center"
-    //         >
-    //           <CircularProgress size={11} color="primary" />
-    //         </div>
-    //       )}
-    //     </>
-    //   )}
-    // </PDFDownloadLink>
-    // <PDFViewer>
-    //   <BuildPDF />
-    // </PDFViewer>
-
     <Dialog
       fullWidth={true}
       maxWidth={"xl"}
-      // disableBackdropClick={true}
-      // disableEscapeKeyDown={true}
       open={isOpen}
       aria-labelledby="responsive-dialog-title"
     >
@@ -372,29 +340,6 @@ const DownloadPDFDataTable = ({
         <Divider />
       </DialogContent>
       <DialogActions>
-        {/* <Button
-          onClick={(e) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
-          disabled={
-            (method === "new" ? false : !isFormEdited) ||
-            (status === "posting" ? true : false)
-          }
-          variant="contained"
-          color="primary"
-          id="btn-submit"
-        >
-          {status === "posting" ? (
-            <CircularProgress size={20} />
-          ) : (
-            <>
-              <SaveIcon className="app-button-icon" /> &nbsp;
-              {method === "new" ? "SAVE" : "UPDATE"}
-            </>
-          )}
-        </Button>
-        */}
         <Button
           id="btn-close"
           variant="contained"

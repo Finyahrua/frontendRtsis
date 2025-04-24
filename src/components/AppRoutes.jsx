@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import React from "react";
 import Login from "../pages/Login/Login";
 import GeneralLayout from "../layout/GeneralLayout";
@@ -8,7 +7,6 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import MainLayout from "../layout/MainLayout";
 import Reports from "../pages/Reports/ReportsList";
 import Users from "../pages/Users/UserList";
-
 
 const AppRoutes = () => {
   const publicRoute = ({
@@ -80,14 +78,16 @@ const AppRoutes = () => {
 
       {/* Not Found*/}
       <Route
+        path="/404"
         element={
           <GeneralLayout>
             <Notfound />
           </GeneralLayout>
         }
-        path="/404"
       />
-      <Route path="*" element={<Navigate to="404" />} />
+
+      {/* Catch-all route for undefined paths */}
+      <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
   );
 };
