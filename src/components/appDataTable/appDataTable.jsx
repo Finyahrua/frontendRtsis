@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import IconCheck from "@mui/icons-material/Check";
@@ -16,8 +17,8 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { showSnackbar } from "../../app/slices/commonSlice";
 import "./appDataTable.css";
-// import DownloadExcelDataTable from "./downloadExcel";
 import DownloadPDFDataTable from "./downloadPDF";
+import { downloadExcel } from "../../utils/utils";
 
 const AppDataTable = ({
   data = [],
@@ -399,6 +400,11 @@ const AppDataTable = ({
                     key={`menu-item-download-excel}`}
                     onClick={() => {
                       setIsShowingDownloadPopper(false);
+                      downloadExcel({
+                        data: filteredData,
+                        columns: visibleColumns,
+                        fileName: downloadFileName,
+                      });
                       dispatch(
                         showSnackbar({
                           message: "Downloading please wait...",
@@ -408,12 +414,7 @@ const AppDataTable = ({
                       );
                     }}
                   >
-                    {/* <DownloadExcelDataTable
-                      data={filteredData}
-                      columns={visibleColumns}
-                      fileName={downloadFileName}
-                      key={`${id}-download-excel`}
-                    /> */}
+                    Download Excel
                   </MenuItem>
                 </MenuList>
               </ClickAwayListener>
@@ -444,7 +445,7 @@ const AppDataTable = ({
               key={`th-col-${index}`}
               className={
                 "text-align-" +
-                (column.hasOwnProperty("options")
+                (Object.prototype.hasOwnProperty.call(column, "options")
                   ? column.options.align ?? "left"
                   : "left")
               }
@@ -584,7 +585,7 @@ const AppDataTable = ({
                     key={`td-row-${item.id || index}-col-${_index}`}
                     className={
                       "text-align-" +
-                      (col.hasOwnProperty("options")
+                      (Object.prototype.hasOwnProperty.call(col, "options")
                         ? col.options.align ?? "left"
                         : "left")
                     }

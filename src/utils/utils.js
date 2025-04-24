@@ -3,6 +3,7 @@
 import { asyncThunkCreator, buildCreateSlice } from "@reduxjs/toolkit";
 import { isArray, isEqual, isObject, transform } from "lodash";
 
+import * as XLSX from "xlsx";
 
 export const createSliceWithThunks = buildCreateSlice({
   creators: { asyncThunk: asyncThunkCreator },
@@ -79,3 +80,34 @@ export const getObjectDifference = async (origObj, newObj) => {
   };
   return changes(newObj, origObj);
 };
+
+
+/**
+ * Build and save an Excel file immediately.
+ *
+ * @param {string} fileName – base name (no `.xlsx`)
+ * @param {Array<Object>} data – your rows
+ * @param {Array<{ name: string, label: string }>} columns
+ */
+export function downloadExcel({
+  fileName = "export",
+  data = [],
+  columns = [],
+}) {
+  // 1. Build a 2D array: first row = headers, then each data row
+  const sheetData = [
+    columns.map((c) => c.label),
+    ...data.map((row) => columns.map((c) => row[c.name] ?? "")),
+  ];
+
+  // 2. Make a worksheet & set default column width
+  const ws = XLSX.utils.aoa_to_sheet(sheetData);
+  ws["!cols"] = columns.map(() => ({ wch: 20 }));
+
+  // 3. Create a workbook & append
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+
+  // 4. Trigger download
+  XLSX.writeFile(wb, `${fileName}.xlsx`);
+}

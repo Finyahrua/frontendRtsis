@@ -17,7 +17,6 @@ import React from "react";
 
 import Button from "@mui/material/Button";
 import moment from "moment";
-import { useSelector } from "react-redux";
 import logo from "../../assets/images/logo.png";
 
 const DownloadPDFDataTable = ({

@@ -24,7 +24,7 @@ const Print = () => {
               key={`th-col-${index}`}
               className={
                 "text-align-" +
-                (column.hasOwnProperty("options")
+                (Object.prototype.hasOwnProperty.call(column, "options")
                   ? column.options.align ?? "left"
                   : "left")
               }
