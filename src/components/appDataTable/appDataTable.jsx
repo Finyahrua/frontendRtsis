@@ -404,6 +404,7 @@ const AppDataTable = ({
                         data: filteredData,
                         columns: visibleColumns,
                         fileName: downloadFileName,
+                        exportUser: "user name",
                       });
                       dispatch(
                         showSnackbar({

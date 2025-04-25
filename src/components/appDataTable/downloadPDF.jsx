@@ -29,7 +29,6 @@ const DownloadPDFDataTable = ({
   onClose,
 }) => {
   // const { activeSession } = useSelector(({ auth }) => auth);
-
   const Table = ({ children }) => (
     <View
       style={{

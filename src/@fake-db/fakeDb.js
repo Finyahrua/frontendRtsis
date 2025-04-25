@@ -35,6 +35,41 @@ export const fakeDb = {
     { id: 1, FspName: "Institution A" },
     { id: 2, FspName: "Institution B" },
   ],
+
+  dashboard: {
+    kpiData: [
+      { label: "Total Transactions", value: 12543 },
+      { label: "Avg Approval Time", value: "2.4h" },
+      { label: "Uptime %", value: "99.98%" },
+    ],
+    timeseriesData: [
+      { date: "2025-04-18", volume: 9800 },
+      { date: "2025-04-19", volume: 11000 },
+      { date: "2025-04-20", volume: 12500 },
+      { date: "2025-04-21", volume: 13200 },
+      { date: "2025-04-22", volume: 12800 },
+      { date: "2025-04-23", volume: 14000 },
+    ],
+    feesByCategory: [
+      { category: "Accounts", value: 320 },
+      { category: "Loans", value: 210 },
+      { category: "Transfers", value: 450 },
+      { category: "Cards", value: 150 },
+    ],
+    marketShareData: [
+      { name: "FSP A", value: 400 },
+      { name: "FSP B", value: 300 },
+      { name: "FSP C", value: 300 },
+      { name: "FSP D", value: 200 },
+    ],
+    topEndpoints: [
+      { endpoint: "/api/payments", errors: 23 },
+      { endpoint: "/api/auth", errors: 18 },
+      { endpoint: "/api/fees", errors: 15 },
+      { endpoint: "/api/users", errors: 12 },
+      { endpoint: "/api/reports", errors: 9 },
+    ],
+  },
 };
 
 export const createUser = (userData) => {
