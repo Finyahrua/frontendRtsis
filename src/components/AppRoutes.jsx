@@ -8,6 +8,7 @@ import MainLayout from "../layout/MainLayout";
 import Reports from "../pages/Reports/ReportsList";
 import Users from "../pages/Users/UserList";
 import ResetPassword from "../pages/Login/ResetPassword";
+import Components from "../pages/Components";
 
 const AppRoutes = () => {
   const publicRoute = ({
@@ -80,6 +81,11 @@ const AppRoutes = () => {
         path: "/reports",
         layout: MainLayout,
         component: Reports,
+      })}
+      {privateRoute({
+        path: "/components",
+        layout: MainLayout,
+        component: Components,
       })}
 
       {/* Not Found*/}

@@ -8,6 +8,7 @@ import AppDataTable from "../../components/appDataTable/appDataTable";
 import EmptyDataContainer from "../../components/emptyDataContainer/emptyDataContainer";
 import ErrorContainer from "../../components/errorContainer/errorContainer";
 import LoadingContainer from "../../components/loadingContainer/loadingContainer";
+import { Chip } from "@mui/material";
 // import UserDialog from "./UserDialog";
 
 const UserList = () => {
@@ -19,9 +20,7 @@ const UserList = () => {
 
   const _fetchListParams = (() => {
     let _params = {};
-    // if (!hasAccess({ type: "name", resource: "VIEW ALL BRANCHES" })) {
-    //   _params.BRANCHID = activeSession?.BRANCHID;
-    // }
+
     return _params;
   })();
 
@@ -58,6 +57,25 @@ const UserList = () => {
     {
       name: "STATUSDISPLAY",
       label: "Status",
+      options: {
+        align: "left",
+        render: (value) => {
+          const bgMap = {
+            ACTIVE: "#4caf50",
+            INACTIVE: "#727E73FF",
+          };
+          return (
+            <Chip
+              label={value}
+              size="small"
+              style={{
+                backgroundColor: bgMap[value] || "#ccc",
+                color: "#fff", // or choose per‐status
+              }}
+            />
+          );
+        },
+      },
     },
   ];
 

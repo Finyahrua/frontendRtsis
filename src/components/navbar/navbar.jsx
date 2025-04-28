@@ -15,6 +15,7 @@ import IconLogs from "@mui/icons-material/List";
 import IconPeople from "@mui/icons-material/People";
 import IconConfigurations from "@mui/icons-material/PermDataSetting";
 import IconAdministration from "@mui/icons-material/Settings";
+import SmartButtonIcon from "@mui/icons-material/SmartButton";
 
 import "./navbar.css";
 
@@ -31,6 +32,11 @@ const Navbar = (props) => {
     { name: "Dashboard", link: "/dashboard", icon: <IconDashboard /> },
     { name: "Reports", link: "/reports", icon: <IconReports /> },
     {
+      name: "Components",
+      link: "/components",
+      icon: <SmartButtonIcon />,
+    },
+    {
       name: "Administration",
       link: "/administration",
       icon: <IconAdministration />,
@@ -42,7 +48,6 @@ const Navbar = (props) => {
           link: "/institutions",
           icon: <CorporateFareIcon />,
         },
-        // { name: "Resources", link: "/resources", icon: <IconResources /> },
         {
           name: "Configurations",
           link: "/configurations",
