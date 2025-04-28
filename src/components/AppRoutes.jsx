@@ -7,6 +7,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import MainLayout from "../layout/MainLayout";
 import Reports from "../pages/Reports/ReportsList";
 import Users from "../pages/Users/UserList";
+import ResetPassword from "../pages/Login/ResetPassword";
 
 const AppRoutes = () => {
   const publicRoute = ({
@@ -57,6 +58,11 @@ const AppRoutes = () => {
       {publicRoute({
         path: "/login",
         component: Login,
+        layout: GeneralLayout,
+      })}
+      {privateRoute({
+        path: "/reset-password",
+        component: ResetPassword,
         layout: GeneralLayout,
       })}
 

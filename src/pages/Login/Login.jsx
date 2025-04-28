@@ -138,7 +138,7 @@ const Login = () => {
 
               <p>
                 Forgot Password? &nbsp;
-                <a href="#" style={{ textDecoration: "none" }}>
+                <a href="/reset-password" style={{ textDecoration: "none" }}>
                   Reset here
                 </a>
               </p>
