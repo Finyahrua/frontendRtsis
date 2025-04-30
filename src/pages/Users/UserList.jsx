@@ -9,7 +9,7 @@ import EmptyDataContainer from "../../components/emptyDataContainer/emptyDataCon
 import ErrorContainer from "../../components/errorContainer/errorContainer";
 import LoadingContainer from "../../components/loadingContainer/loadingContainer";
 import { Chip } from "@mui/material";
-// import UserDialog from "./UserDialog";
+import UserDialog from "./UserDialog";
 
 const UserList = () => {
   const { list, error, status } = useSelector(({ users }) => users.get);
@@ -186,7 +186,7 @@ const UserList = () => {
         />
       )}
 
-      {/* {open && (
+      {open && (
         <UserDialog
           selectedUser={selectedUser}
           open={open}
@@ -196,7 +196,7 @@ const UserList = () => {
             setOpen(false);
           }}
         />
-      )} */}
+      )}
     </>
   );
 };
