@@ -1,0 +1,160 @@
+import {
+  get{{pascalCase name}},
+  post{{pascalCase (singular name)}},
+  put{{pascalCase (singular name)}},
+} from "../../services/apis/{{name}}";
+import { createSliceWithThunks } from "../../utils/utils";
+
+const initialState = {
+  get: {
+    list: null,
+    status: "idle",
+    error: null,
+  },
+  post: {
+    data: null,
+    status: "idle",
+    error: null,
+  },
+  put: {
+    data: null,
+    status: "idle",
+    error: null,
+  },
+};
+
+export const {{camelCase name}}Slice = createSliceWithThunks({
+  name: "{{name}}",
+  initialState,
+  reducers: (create) => ({
+    resetState{{pascalCase name}}: create.reducer((state, { payload }) => {
+      if (payload) {
+        payload.forEach((key) => {
+          state[key] = initialState[key];
+        });
+      } else {
+        Object.keys(initialState).forEach((key) => {
+          state[key] = initialState[key];
+        });
+      }
+    }),
+
+    //* thunks
+    fetch{{pascalCase name}}: create.asyncThunk(
+      async (payload, { rejectWithValue }) => {
+        try {
+          const response = await get{{pascalCase name}}(payload);
+          return response;
+        } catch (err) {
+          return rejectWithValue(err.message);
+        }
+      },
+      {
+        pending: (state) => {
+          state.get.status = "loading";
+        },
+        rejected: (state, action) => {
+          state.get.status = "failed";
+          state.get.error = action.error;
+        },
+        fulfilled: (state, { payload }) => {
+          const { status, data } = payload;
+          if (status === 200) {
+            const { status: respStatus, data: respObj } = data;
+            if (respStatus === "error") {
+              state.get.error = { message: respObj };
+            } else if (respStatus === "success") {
+              state.get.list = respObj;
+            }
+          } else {
+            state.get.error = {
+              message: data?.message || "An error occurred",
+            };
+          }
+          state.get.status = "idle";
+        },
+      }
+    ),
+
+    addNew{{pascalCase (singular name)}}: create.asyncThunk(
+      async (payload, { rejectWithValue }) => {
+        try {
+          const response = await post{{pascalCase (singular name)}}(payload);
+          return response;
+        } catch (err) {
+          return rejectWithValue(err.message);
+        }
+      },
+      {
+        pending: (state) => {
+          state.post.status = "loading";
+        },
+        rejected: (state, action) => {
+          state.post.status = "failed";
+          state.post.error = action.error;
+        },
+        fulfilled: (state, { payload }) => {
+          const { status, data } = payload;
+          if (status === 200) {
+            const { status: respStatus, data: respObj } = data;
+            if (respStatus === "error") {
+              state.post.error = { message: respObj };
+            } else if (respStatus === "success") {
+              state.post.data = respObj;
+            }
+          } else {
+            state.post.error = {
+              message: data?.message || "An error occurred",
+            };
+          }
+          state.post.status = "idle";
+        },
+      }
+    ),
+
+    update{{pascalCase (singular name)}}: create.asyncThunk(
+      async (payload, { rejectWithValue }) => {
+        try {
+          const response = await put{{pascalCase (singular name)}}(payload);
+          return response;
+        } catch (err) {
+          return rejectWithValue(err.message);
+        }
+      },
+      {
+        pending: (state) => {
+          state.put.status = "loading";
+        },
+        rejected: (state, action) => {
+          state.put.status = "failed";
+          state.put.error = action.error;
+        },
+        fulfilled: (state, { payload }) => {
+          const { status, data } = payload;
+          if (status === 200) {
+            const { status: respStatus, data: respObj } = data;
+            if (respStatus === "error") {
+              state.put.error = { message: respObj };
+            } else if (respStatus === "success") {
+              state.put.data = respObj;
+            }
+          } else {
+            state.put.error = {
+              message: data?.message || "An error occurred",
+            };
+          }
+          state.put.status = "idle";
+        },
+      }
+    ),
+  }),
+});
+
+export const {
+  fetch{{pascalCase name}},
+  addNew{{pascalCase (singular name)}},
+  update{{pascalCase (singular name)}},
+  resetState{{pascalCase name}},
+} = {{camelCase name}}Slice.actions;
+
+export default {{camelCase name}}Slice.reducer;

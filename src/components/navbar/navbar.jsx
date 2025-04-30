@@ -36,6 +36,7 @@ const Navbar = (props) => {
       link: "/components",
       icon: <SmartButtonIcon />,
     },
+    /* INJECT NAV ITEMS */
     {
       name: "Administration",
       link: "/administration",

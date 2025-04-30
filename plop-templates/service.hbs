@@ -1,0 +1,33 @@
+{{!-- plop-templates/service.hbs --}}
+import { getRequest, postRequest, putRequest } from "../apiHelpers";
+
+export const get{{pascalCase name}} = async (params) => {
+  try {
+    const res = await getRequest({ url: "{{name}}", query: params });
+    return res;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+export const post{{pascalCase (singular name)}} = async (payload) => {
+  try {
+    const res = await postRequest({ url: "{{name}}", payload });
+    return res;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+export const put{{pascalCase (singular name)}} = async ({ id, payload }) => {
+  try {
+    const res = await putRequest({
+      url: "{{name}}",
+      query: { {{upperCase (singular name)}}_ID: id },
+      payload,
+    });
+    return res;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
