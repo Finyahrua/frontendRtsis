@@ -25,10 +25,19 @@ import {
   Pie,
   Cell,
   ResponsiveContainer,
+  AreaChart,
+  Area,
+  RadarChart,
+  Radar,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
+  ComposedChart,
+  ScatterChart,
+  Scatter,
 } from "recharts";
 
 const Dashboard = () => {
-  // Sample data
   const kpiData = [
     { label: "Total Transactions", value: 12543 },
     { label: "Avg Approval Time", value: "2.4h" },
@@ -66,10 +75,33 @@ const Dashboard = () => {
     { endpoint: "/api/reports", errors: 9 },
   ];
 
+  const radarData = [
+    { subject: "Speed", A: 120 },
+    { subject: "Reliability", A: 98 },
+    { subject: "Security", A: 86 },
+    { subject: "Scalability", A: 99 },
+    { subject: "Flexibility", A: 85 },
+  ];
+
+  const composedData = [
+    { name: "Jan", uv: 400, pv: 240 },
+    { name: "Feb", uv: 300, pv: 456 },
+    { name: "Mar", uv: 200, pv: 139 },
+    { name: "Apr", uv: 278, pv: 390 },
+  ];
+
+  const scatterData = [
+    { x: 100, y: 200 },
+    { x: 120, y: 100 },
+    { x: 170, y: 300 },
+    { x: 140, y: 250 },
+    { x: 150, y: 400 },
+  ];
+
   const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
   return (
-    <Box>
+    <Box sx={{ p: 2 }}>
       {/* KPI Cards */}
       <Grid container spacing={2}>
         {kpiData.map((item) => (
@@ -87,7 +119,7 @@ const Dashboard = () => {
       </Grid>
 
       {/* Graphs */}
-      <Grid container spacing={2} style={{ marginTop: 16 }}>
+      <Grid container spacing={2} sx={{ mt: 2 }}>
         <Grid item xs={12} md={6}>
           <Card>
             <CardContent>
@@ -180,6 +212,109 @@ const Dashboard = () => {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* New Charts Below */}
+        <Grid item xs={12} md={6}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                Transaction Trend (Area)
+              </Typography>
+              <ResponsiveContainer width="100%" height={250}>
+                <AreaChart data={timeseriesData}>
+                  <defs>
+                    <linearGradient
+                      id="colorVolume"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
+                      <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="date" />
+                  <YAxis />
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <Tooltip />
+                  <Area
+                    type="monotone"
+                    dataKey="volume"
+                    stroke="#8884d8"
+                    fillOpacity={1}
+                    fill="url(#colorVolume)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                System Capabilities Radar
+              </Typography>
+              <ResponsiveContainer width="100%" height={250}>
+                <RadarChart outerRadius={90} data={radarData}>
+                  <PolarGrid />
+                  <PolarAngleAxis dataKey="subject" />
+                  <PolarRadiusAxis />
+                  <Radar
+                    name="Metrics"
+                    dataKey="A"
+                    stroke="#8884d8"
+                    fill="#8884d8"
+                    fillOpacity={0.6}
+                  />
+                  <Tooltip />
+                </RadarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                Monthly Dual Metrics
+              </Typography>
+              <ResponsiveContainer width="100%" height={250}>
+                <ComposedChart data={composedData}>
+                  <CartesianGrid stroke="#f5f5f5" />
+                  <XAxis dataKey="name" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="pv" barSize={20} fill="#413ea0" />
+                  <Line type="monotone" dataKey="uv" stroke="#ff7300" />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                Error Distribution (Scatter)
+              </Typography>
+              <ResponsiveContainer width="100%" height={250}>
+                <ScatterChart>
+                  <CartesianGrid />
+                  <XAxis dataKey="x" name="Error Code" />
+                  <YAxis dataKey="y" name="Occurrences" />
+                  <Tooltip cursor={{ strokeDasharray: "3 3" }} />
+                  <Scatter name="Errors" data={scatterData} fill="#82ca9d" />
+                </ScatterChart>
+              </ResponsiveContainer>
             </CardContent>
           </Card>
         </Grid>
