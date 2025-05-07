@@ -97,7 +97,7 @@ const Forms = () => {
 
   return (
     <Paper
-      style={{ padding: "20px", margin: "auto", border: "1px solid #BEBDC6" }}
+      style={{ padding: "20px", margin: "auto", border: "1px solid #e3e3e0" }}
       elevation={0}
     >
       <form onSubmit={handleSubmit}>
