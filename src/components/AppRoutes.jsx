@@ -9,6 +9,7 @@ import Reports from "../pages/Reports/ReportsList";
 import Users from "../pages/Users/UserList";
 import ResetPassword from "../pages/Login/ResetPassword";
 import Components from "../pages/Components";
+import Forms from "../pages/Forms/Forms";
 /* INJECT ROUTE IMPORTS */
 
 const AppRoutes = () => {
@@ -51,6 +52,11 @@ const AppRoutes = () => {
   return (
     <Routes>
       {/* public routes */}
+      {privateRoute({
+        path: "/forms",
+        component: Forms,
+        layout: MainLayout,
+      })}
       {/* INJECT ROUTES */}
       {privateRoute({
         path: "/",

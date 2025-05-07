@@ -42,6 +42,8 @@
 import { createUser, fakeDb, updateUser } from "../../@fake-db/fakeDb";
 export const getUsers = async () => {
   try {
+    //add delay to simulate network request
+    await new Promise((resolve) => setTimeout(resolve, 5000));
     const res = fakeDb.users;
     return res;
   } catch (error) {

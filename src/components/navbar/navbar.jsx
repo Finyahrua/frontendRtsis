@@ -30,13 +30,18 @@ const Navbar = (props) => {
 
   const listNavItems = [
     { name: "Dashboard", link: "/dashboard", icon: <IconDashboard /> },
-    { name: "Reports", link: "/reports", icon: <IconReports /> },
     {
       name: "Components",
       link: "/components",
       icon: <SmartButtonIcon />,
     },
+    {
+      name: "Forms",
+      link: "/forms",
+      icon: <SmartButtonIcon />,
+    },
     /* INJECT NAV ITEMS */
+    { name: "Reports", link: "/reports", icon: <IconReports /> },
     {
       name: "Administration",
       link: "/administration",

@@ -31,11 +31,11 @@ When prompted, enter your module name (e.g. `users` or `products`).
 
 ### What Gets Created
 
-- **Redux slice** in `src/app/slices/<PascalName>Slice.js`  
-- **API service** in `src/services/apis/<lowerName>.js`  
-- **Page component** in `src/pages/<PascalName>/<PascalName>.jsx`  
-- **Reducer registration** injected into `src/app/store.js`  
-- **Route import** and `<Route>` entry in `src/components/AppRoutes.jsx`  
+- **Redux slice** in `src/app/slices/<PascalName>Slice.js`
+- **API service** in `src/services/apis/<lowerName>.js`
+- **Page component** in `src/pages/<PascalName>/<PascalName>.jsx`
+- **Reducer registration** injected into `src/app/store.js`
+- **Route import** and `<Route>` entry in `src/components/AppRoutes.jsx`
 - **Navbar menu item** appended in `src/components/navbar/Navbar.jsx`
 
 ---
@@ -47,7 +47,12 @@ npm run dev
 # or
 # yarn dev
 ```
+
+## For icons we use MUI Icons (https://mui.com/material-ui/material-icons/)
+
+```bash
 ---
 
 Happy coding!
 
+```

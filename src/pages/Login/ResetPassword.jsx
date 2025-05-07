@@ -30,7 +30,7 @@ const ResetPassword = () => {
   };
 
   useEffect(() => {
-    // redirection logic to login after password reset	
+    // redirection logic to login after password reset
   }, []);
 
   const handleSubmit = () => {
@@ -133,7 +133,7 @@ const ResetPassword = () => {
                 {status === "loading" ? (
                   <CircularProgress size={20} />
                 ) : (
-                  "Set New Password"
+                  "Reset password"
                 )}
               </Button>
 
