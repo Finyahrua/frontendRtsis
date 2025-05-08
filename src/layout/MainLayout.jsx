@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { hideSnackbar } from "../app/slices/commonSlice";
 import Navbar from "../components/navbar/navbar";
 import Header from "../components/header/header";
+import Footer from "../components/footer/footer";
 
 const MainLayout = (props) => {
   const { children } = props;
@@ -14,17 +15,12 @@ const MainLayout = (props) => {
 
   return (
     <>
-      <div>
+      <div className="layout-root">
         <Navbar {...props} />
         <div className="main-container">
           <Header />
-          <div
-            style={{
-              marginTop: "90px",
-            }}
-          >
-            {children}
-          </div>
+          <main className="main-content">{children}</main>
+          <Footer />
         </div>
       </div>
       <Snackbar
