@@ -2,7 +2,7 @@ import { getRequest, postRequest, putRequest } from "../apiHelpers";
 
 export const getRoles = async (params) => {
   try {
-    const res = await getRequest({ url: "roles", query: params });
+    const res = await getRequest({ url: "api/roles", query: params });
     return res;
   } catch (error) {
     throw new Error(error.message);

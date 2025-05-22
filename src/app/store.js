@@ -5,6 +5,7 @@ import commonReducer from "../app/slices/commonSlice";
 import userReducer from "../app/slices/userSlice";
 import roleReducer from "../app/slices/roleSlice";
 import authReducer from "../app/slices/authSlice";
+import utilitiesReducer from "../app/slices/utilitiesSlice";
 /* INJECT SLICE IMPORTS */
 
 /*********** export reducers ************/
@@ -14,6 +15,7 @@ export const store = configureStore({
     users: userReducer,
     roles: roleReducer,
     auth: authReducer,
+    utilities: utilitiesReducer,
     /* INJECT SLICE REDUCERS */
   },
 });

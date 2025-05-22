@@ -40,6 +40,11 @@ const Navbar = (props) => {
       link: "/forms",
       icon: <SmartButtonIcon />,
     },
+        {
+      name: "Utilities",
+      link: "/utilities",
+      icon: <SmartButtonIcon />,
+    },
     /* INJECT NAV ITEMS */
     { name: "Reports", link: "/reports", icon: <IconReports /> },
     {
@@ -47,7 +52,7 @@ const Navbar = (props) => {
       link: "/administration",
       icon: <IconAdministration />,
       items: [
-        { name: "Users", link: "/users", icon: <IconPeople /> },
+        { name: "Users", link: "/administration/users", icon: <IconPeople /> },
         { name: "Roles", link: "/roles", icon: <IconRoles /> },
         {
           name: "Institutions",
@@ -80,7 +85,7 @@ const Navbar = (props) => {
     <div className={`navbar ${navbarVisibility ? "visible" : ""}`}>
       <div className="navbar-header">
         <img id="logo" src={logo} alt="BOT" />
-        <span id="title">{`{"SYSTEM NAME INITIALS"}`}</span>
+        <span id="title">BSSD</span>
 
         <div className="navbar-close">
           <IconButton onClick={handleCloseNav}>

@@ -56,22 +56,23 @@ export const userSlice = createSliceWithThunks({
 
         fulfilled: (state, { payload }) => {
           //handle the states correctly on actual application
-          state.get.status = "idle";
-          state.get.list = payload;
-          // const { status, data } = payload;
-          // if (status === 200) {
-          //   let { status, data: respObj } = data;
-          //   if (status === "error") {
-          //     state.get.error = { message: respObj };
-          //   } else if (status === "success") {
-          //     state.get.list = respObj;
-          //   }
-          // } else {
-          //   state.get.error = {
-          //     message: data?.message || "An error occurred",
-          //   };
-          // }
           // state.get.status = "idle";
+          // state.get.list = payload;
+          const { status, data } = payload;
+
+          if (status === 200) {
+            let { code, data: respObj } = data;
+            if (code === "error") {
+              state.get.error = { message: respObj };
+            } else if (code === 200) {
+              state.get.list = respObj;
+            }
+          } else {
+            state.get.error = {
+              message: data?.message || "An error occurred",
+            };
+          }
+          state.get.status = "idle";
         },
       }
     ),
@@ -94,11 +95,11 @@ export const userSlice = createSliceWithThunks({
         },
         fulfilled: (state, { payload }) => {
           const { status, data } = payload;
-          if (status === 200) {
-            let { status, data: respObj } = data;
-            if (status === "error") {
+          if (status === 200 || status === 201) {
+            let { code, data: respObj } = data;
+            if (code === "error") {
               state.post.error = { message: respObj };
-            } else if (status === "success") {
+            } else if (code === 201) {
               state.post.data = respObj;
             }
           } else {

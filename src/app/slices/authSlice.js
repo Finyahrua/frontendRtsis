@@ -78,6 +78,8 @@ export const authSlice = createSliceWithThunks({
             if (code === "error") {
               state.login.error = { message: respObj };
             } else if (code === 200) {
+              localStorage.setItem("activeSession", JSON.stringify(respObj));
+              state.activeSession = respObj;
               state.login.data = "dashboard";
             }
           } else {

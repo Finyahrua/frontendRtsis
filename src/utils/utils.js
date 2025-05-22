@@ -15,7 +15,7 @@ export const getAPIHeaders = (queryParams = null) => {
     "Content-Type": "application/json",
     Accept: "application/json",
 
-    ...(session?.TOKEN ? { Authorization: `Bearer ${session.TOKEN}` } : {}),
+    ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
   };
   return { headers, params: queryParams, validateStatus: (s) => s < 500 };
 };

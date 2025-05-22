@@ -6,7 +6,6 @@ import logo from "../../assets/images/logo.svg";
 import { useSelector } from "react-redux";
 
 const Print = () => {
-  console.log("print function")
   const location = useLocation();
 
   const columns = location.state ? location.state.columns ?? [] : [];
