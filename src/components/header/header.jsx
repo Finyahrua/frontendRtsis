@@ -26,7 +26,7 @@ const Header = () => {
       <div className="right">
         {/* Username and institution should come from the active session */}
         <div className="user-details">
-          User Name | <span>{"Institution Name"}</span>
+          User Name | <span>{"Institution/Branch Name"}</span>
         </div>
 
         <Tooltip title="Logout">
