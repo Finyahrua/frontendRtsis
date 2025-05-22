@@ -10,9 +10,82 @@ import Users from "../pages/Users/UserList";
 import ResetPassword from "../pages/Login/ResetPassword";
 import Components from "../pages/Components";
 import Forms from "../pages/Forms/Forms";
+import Utilities from "../pages/Utilities/Utilities";
 /* INJECT ROUTE IMPORTS */
 
 const AppRoutes = () => {
+  // const dispatch = useDispatch();
+  // const { activeSession } = useSelector(({ auth }) => auth);
+
+  // let location = useLocation();
+  // let isUserAuthenticated =
+  //   activeSession && activeSession?.hasOwnProperty("TOKEN") ? true : false;
+
+  // const onIdle = () => {
+  //   if (activeSession?.hasOwnProperty("TOKEN")) dispatch(logout());
+  // };
+
+  // useIdleTimer({
+  //   // after 5 minutes of inactivity
+  //   timeout: 300000,
+  //   onIdle: onIdle,
+  //   debounce: 500,
+  //   events: ["mousemove", "keydown", "scroll"],
+  // });
+
+  // //* builders
+  // const publicRoute = ({
+  //   component: Component,
+  //   path,
+  //   layout: Layout,
+  //   ...props
+  // }) => {
+  //   if (isUserAuthenticated === true) {
+  //     if (location?.pathname !== "/print") {
+  //       return (
+  //         <Route
+  //           path={path}
+  //           element={<Navigate to={"/dashboard"} state={{ from: location }} />}
+  //         />
+  //       );
+  //     }
+  //   }
+  //   return (
+  //     <Route
+  //       path={path}
+  //       element={
+  //         <Layout>
+  //           <Component {...props} />
+  //         </Layout>
+  //       }
+  //     />
+  //   );
+  // };
+
+  // const privateRoute = ({
+  //   component: Component,
+  //   layout: Layout,
+  //   path,
+  //   ...props
+  // }) => {
+  //   if (isUserAuthenticated === false) {
+  //     return (
+  //       <Route
+  //         path={path}
+  //         element={<Navigate to={"/login"} state={{ from: location }} />}
+  //       />
+  //     );
+  //   }
+
+  //   if (hasAccess({ type: "path", resource: location.pathname }) === false) {
+  //     return (
+  //       <Route
+  //         path={path}
+  //         element={<Navigate to={"/404"} state={{ from: location }} />}
+  //       />
+  //     );
+  //   }
+
   const publicRoute = ({
     component: Component,
     path,
@@ -55,6 +128,11 @@ const AppRoutes = () => {
       {privateRoute({
         path: "/forms",
         component: Forms,
+        layout: MainLayout,
+      })}
+      {privateRoute({
+        path: "/utilities",
+        component: Utilities,
         layout: MainLayout,
       })}
       {/* INJECT ROUTES */}

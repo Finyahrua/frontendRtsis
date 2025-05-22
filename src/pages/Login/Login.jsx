@@ -184,7 +184,8 @@ const Login = () => {
                 align="center"
                 style={{ fontWeight: "bold" }}
               >
-                {`{"SYSTEM NAME"}`}
+                {/* {`{"SYSTEM NAME"}`} */}
+                BOT SHARED SERVICES DEMO
               </Typography>
             </Grid>
           </Grid>

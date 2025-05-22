@@ -17,6 +17,7 @@ import {
   Typography,
 } from "@mui/material";
 import validate from "validate.js";
+import "./forms.css";
 
 const schema = {
   firstName: { presence: { allowEmpty: false }, length: { minimum: 2 } },
@@ -100,7 +101,7 @@ const Forms = () => {
       style={{ padding: "20px", margin: "auto", border: "1px solid #e3e3e0" }}
       elevation={0}
     >
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} id="printableArea">
         <Grid container spacing={2}>
           <Grid item xs={12} sm={6}>
             <TextField
@@ -317,6 +318,7 @@ const Forms = () => {
           </Grid>
         </Grid>
       </form>
+      {/* <button onClick={() => window.print()}>Print Invoice</button> */}
     </Paper>
   );
 };
