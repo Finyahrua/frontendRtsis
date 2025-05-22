@@ -69,7 +69,7 @@ const AppRoutes = () => {
         component: Login,
         layout: GeneralLayout,
       })}
-      {privateRoute({
+      {publicRoute({
         path: "/reset-password",
         component: ResetPassword,
         layout: GeneralLayout,

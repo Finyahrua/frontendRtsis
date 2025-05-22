@@ -42,7 +42,7 @@ const Components = () => {
             key={type}
             severity={type}
             style={{ marginBottom: "1rem" }}
-            onClose={() => console.log(`closing ${type} alert`)}
+            onClose={() => alert(`closing ${type} alert`)}
           >
             <Typography>{`This is a ${type} alert message.`}</Typography>
           </Alert>
@@ -65,7 +65,7 @@ const Components = () => {
       <h1 className="components-title">Progress</h1>
       <div style={{ width: "100%", marginBottom: "1rem" }}>
         <Typography variant="subtitle2" gutterBottom>
-          Circular:
+          Circular Loader:
         </Typography>
         <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
           <CircularProgress size={24} />
@@ -75,7 +75,7 @@ const Components = () => {
 
       <div style={{ width: "100%", marginBottom: "1rem" }}>
         <Typography variant="subtitle2" gutterBottom>
-          Linear with Label:
+          Progress loader with percentage:
         </Typography>
         <Box display="flex" alignItems="center" gap={2}>
           <Box width="100%">

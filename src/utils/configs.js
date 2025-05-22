@@ -6,9 +6,9 @@
  */
 
 export const SERVICES_BASE_URL =
-  import.meta.env.VITE_BASE_URL || "http://localhost";
+  import.meta.env.VITE_BASE_URL || "http://172.16.26.21";
 export const ADMIN_SERVICE_URL =
-  import.meta.env.VITE_ADMIN_SERVICE_URL || `${SERVICES_BASE_URL}:5502`;
+  import.meta.env.VITE_ADMIN_SERVICE_URL || `${SERVICES_BASE_URL}:7070`;
 
 export const WORKFLOW_SERVICE_URL =
   import.meta.env.VITE_WORKFLOW_SERVICE_URL || `https://ids.bot.go.tz:3030`;
