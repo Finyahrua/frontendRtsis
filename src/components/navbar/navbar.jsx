@@ -47,7 +47,7 @@ const Navbar = (props) => {
       link: "/administration",
       icon: <IconAdministration />,
       items: [
-        { name: "Users", link: "/users", icon: <IconPeople /> },
+        { name: "Users", link: "/administration/users", icon: <IconPeople /> },
         { name: "Roles", link: "/roles", icon: <IconRoles /> },
         {
           name: "Institutions",

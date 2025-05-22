@@ -9,13 +9,12 @@ import {
   DialogContentText,
   DialogTitle,
   Grid,
-  MenuItem,
   TextField,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import validate from "validate.js";
-import { fetchInstitutions, showSnackbar } from "../../app/slices/commonSlice";
+import { showSnackbar } from "../../app/slices/commonSlice";
 import { fetchRoles } from "../../app/slices/roleSlice";
 import {
   addNewUser,
@@ -33,10 +32,6 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
     error: errorRoles,
   } = useSelector(({ roles }) => roles.get);
 
-  const { list: institutions } = useSelector(
-    ({ common }) => common.institutions
-  );
-
   const {
     put: { data: dataPutUser, status: statusPutUser, error: errorPutUser },
     post: { data: dataPostUser, status: statusPostUser, error: errorPostUser },
@@ -51,30 +46,13 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
     firstName: selectedUser?.FIRST_NAME,
     middleName: selectedUser?.MIDDLE_NAME,
     lastName: selectedUser?.LAST_NAME,
+    userName: selectedUser?.USER_NAME,
+    password: selectedUser?.PASSWORD,
     email: selectedUser?.EMAIL,
-    phoneNumber: selectedUser?.PHONE_NUMBER,
-    institution: selectedUser?.INSTITUTION_ID,
-    role: selectedUser?.ROLE_ID,
-    status: selectedUser?.STATUS,
-    department: selectedUser?.DEPARTMENT,
-    division: selectedUser?.DIVISION,
+    roleIds: selectedUser?.ROLE_ID ? [selectedUser?.ROLE_ID] : [],
   });
   const [errors, setErrors] = useState([]);
   const [timesChanged, setTimesChanged] = useState(0);
-  const statuses = [
-    {
-      value: "A",
-      label: "Active",
-    },
-    {
-      value: "I",
-      label: "Inactive",
-    },
-    {
-      value: "D",
-      label: "Disabled",
-    },
-  ];
 
   const validateSchema = {
     firstName: {
@@ -86,22 +64,20 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
     lastName: {
       presence: { allowEmpty: false },
     },
-    role: {
+    userName: {
+      presence: { allowEmpty: false },
+    },
+    password: {
+      presence: { allowEmpty: false },
+    },
+    roleIds: {
       presence: { allowEmpty: false },
     },
     email: {
       presence: { allowEmpty: false },
       email: true,
     },
-    institution: {
-      presence: { allowEmpty: false },
-    },
-    phoneNumber: {
-      presence: { allowEmpty: false },
-      length: { is: 10 },
-    },
   };
-
   //use effects
   useEffect(() => {
     loadResources();
@@ -146,7 +122,6 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
   //methods
   const loadResources = () => {
     dispatch(fetchRoles());
-    dispatch(fetchInstitutions());
   };
 
   const handleChange = (e) => {
@@ -207,16 +182,13 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
           let _uploadPayload = {};
 
           _uploadPayload = {
-            EMAIL: formValues?.email,
-            ROLE_ID: formValues?.role,
-            FIRST_NAME: formValues?.firstName,
-            MIDDLE_NAME: formValues?.middleName,
-            LAST_NAME: formValues?.lastName,
-            PHONE_NUMBER: formValues?.phoneNumber,
-            INSTITUTION_ID: formValues?.institution,
-            STATUS: formValues?.status,
-            DEPARTMENT: formValues?.department,
-            DIVISION: formValues?.division,
+            email: formValues?.email,
+            roleIds: formValues?.roleIds ? [formValues?.roleIds] : [],
+            firstName: formValues?.firstName,
+            middleName: formValues?.middleName,
+            lastName: formValues?.lastName,
+            userName: formValues?.userName,
+            password: formValues?.password,
           };
 
           if (selectedUser) {
@@ -308,7 +280,7 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
                     margin="dense"
                     disabled={isReadOnly}
                     variant="outlined"
-                    autoComplete="new-password"
+                    autoComplete="middle-name"
                     error={errors["middleName"] ? true : false}
                     helperText={
                       errors["middleName"] ? errors.middleName[0] : null
@@ -327,7 +299,7 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
                     fullWidth
                     margin="dense"
                     disabled={isReadOnly}
-                    autoComplete="new-password"
+                    autoComplete="last-name"
                     variant="outlined"
                     error={errors["lastName"] ? true : false}
                     helperText={errors["lastName"] ? errors.lastName[0] : null}
@@ -338,19 +310,55 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
                     value={formValues?.lastName?.toUpperCase() || ""}
                   />
                 </Grid>
+                <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
+                  <TextField
+                    key={"input-user-name"}
+                    required
+                    fullWidth
+                    margin="dense"
+                    disabled={isReadOnly}
+                    autoComplete="user-name"
+                    variant="outlined"
+                    error={errors["userName"] ? true : false}
+                    helperText={errors["userName"] ? errors.userName[0] : null}
+                    name="userName"
+                    id="user-name"
+                    label="User Name"
+                    onChange={handleChange}
+                    value={formValues?.userName?.toUpperCase() || ""}
+                  />
+                </Grid>
+                <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
+                  <TextField
+                    key={"input-password"}
+                    required
+                    fullWidth
+                    margin="dense"
+                    disabled={isReadOnly}
+                    autoComplete="new-password"
+                    variant="outlined"
+                    error={errors["password"] ? true : false}
+                    helperText={errors["password"] ? errors.password[0] : null}
+                    name="password"
+                    id="user-password"
+                    label="User Password"
+                    onChange={handleChange}
+                    value={formValues?.password?.toUpperCase() || ""}
+                  />
+                </Grid>
 
                 <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
                   <TextField
                     key={"input-email"}
                     required
                     fullWidth
-                    autoComplete="new-password"
+                    autoComplete="email"
                     variant="outlined"
                     error={errors["email"] ? true : false}
                     helperText={errors["email"] ? errors.email[0] : null}
                     name="email"
-                    id="user-name"
-                    label="Official Email Address"
+                    id="user-email"
+                    label="Email Address"
                     InputProps={{
                       placeholder: "jadoe@bot.go.tz",
                     }}
@@ -367,20 +375,20 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
                     onChange={(e, value) => {
                       if (value) e.preventDefault();
                       handleChange({
-                        target: { name: "role", value: value?.ROLE_ID },
+                        target: { name: "roleIds", value: value?.id },
                       });
                     }}
                     options={roles}
-                    getOptionLabel={(option) => option.ROLE_NAME}
+                    getOptionLabel={(option) => option.name}
                     multiple={false}
                     value={
-                      roles?.find((r) => r.ROLE_ID === formValues?.role) || null
+                      roles?.find((r) => r.id === formValues?.roleIds) || null
                     }
                     renderInput={(params) => (
                       <TextField
                         required
                         name="role"
-                        autoComplete="new-password"
+                        autoComplete="role"
                         fullWidth
                         error={errors["role"] ? true : false}
                         helperText={errors["role"] ? errors["role"][0] : null}
@@ -391,143 +399,6 @@ const UpdateUserDialog = ({ open, handleClose, selectedUser }) => {
                     )}
                   />
                 </Grid>
-
-                <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
-                  <TextField
-                    key={"input-mobile-phone"}
-                    disabled={isReadOnly}
-                    required
-                    fullWidth
-                    autoComplete="new-password"
-                    variant="outlined"
-                    error={errors["phoneNumber"] ? true : false}
-                    helperText={
-                      errors["phoneNumber"] ? errors.phoneNumber[0] : null
-                    }
-                    name="phoneNumber"
-                    id="mobile-phone"
-                    label="Mobile Number"
-                    InputProps={{
-                      placeholder: "07XXXXXXXX",
-                      inputProps: {
-                        maxLength: 10,
-                      },
-                    }}
-                    onChange={handleChange}
-                    value={formValues?.phoneNumber || ""}
-                  />
-                </Grid>
-
-                <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
-                  <Autocomplete
-                    id="institution"
-                    fullWidth
-                    disabled={isReadOnly}
-                    onChange={(e, value) => {
-                      handleChange({
-                        target: {
-                          name: "institution",
-                          value: value?.id || null,
-                        },
-                      });
-                    }}
-                    options={institutions}
-                    getOptionLabel={(option) => option.FspName || ""}
-                    multiple={false}
-                    value={
-                      institutions?.find(
-                        (r) => r.id === formValues?.institution
-                      ) || null
-                    }
-                    renderInput={(params) => (
-                      <TextField
-                        required
-                        name="institution"
-                        autoComplete="new-password"
-                        fullWidth
-                        error={Boolean(errors["institution"])}
-                        helperText={
-                          errors["institution"]
-                            ? errors["institution"][0]
-                            : null
-                        }
-                        {...params}
-                        label="Institution Name"
-                        variant="outlined"
-                      />
-                    )}
-                  />
-                </Grid>
-
-                <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
-                  <TextField
-                    key={"input-department"}
-                    disabled={isReadOnly}
-                    required
-                    fullWidth
-                    autoComplete="new-password"
-                    variant="outlined"
-                    error={errors["department"] ? true : false}
-                    helperText={
-                      errors["department"] ? errors.department[0] : null
-                    }
-                    name="department"
-                    id="department"
-                    label="Department"
-                    onChange={handleChange}
-                    value={formValues?.department || ""}
-                  />
-                </Grid>
-
-                <Grid item md={4} sm={12} xs={12} className="padded-grid-item">
-                  <TextField
-                    key={"input-division"}
-                    disabled={isReadOnly}
-                    required
-                    fullWidth
-                    autoComplete="new-password"
-                    variant="outlined"
-                    error={errors["division"] ? true : false}
-                    helperText={errors["division"] ? errors.division[0] : null}
-                    name="division"
-                    id="division-input"
-                    label="Division"
-                    onChange={handleChange}
-                    value={formValues?.division || ""}
-                  />
-                </Grid>
-
-                {selectedUser && (
-                  <Grid
-                    item
-                    md={4}
-                    sm={12}
-                    xs={12}
-                    className="padded-grid-item"
-                  >
-                    <TextField
-                      key={"status"}
-                      disabled={isReadOnly}
-                      required
-                      name="status"
-                      select
-                      label="User Status"
-                      id="user-status"
-                      fullWidth
-                      variant="outlined"
-                      value={formValues.status || ""}
-                      onChange={handleChange}
-                    >
-                      {statuses.map((option) => {
-                        return (
-                          <MenuItem key={option.value} value={option.value}>
-                            {option.label}
-                          </MenuItem>
-                        );
-                      })}
-                    </TextField>
-                  </Grid>
-                )}
               </Grid>
             )}
           </DialogContentText>

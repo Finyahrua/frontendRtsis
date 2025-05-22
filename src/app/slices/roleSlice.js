@@ -55,10 +55,10 @@ export const authSlice = createSliceWithThunks({
         fulfilled: (state, { payload }) => {
           const { status, data } = payload;
           if (status === 200) {
-            let { status, data: respObj } = data;
-            if (status === "error") {
+            let { code, data: respObj } = data;
+            if (code === "error") {
               state.get.error = { message: respObj };
-            } else if (status === "success") {
+            } else if (code === 200) {
               state.get.list = respObj;
             }
           } else {

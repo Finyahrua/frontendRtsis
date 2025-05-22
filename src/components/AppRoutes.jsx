@@ -76,7 +76,12 @@ const AppRoutes = () => {
       })}
 
       {privateRoute({
-        path: "/users",
+        path: "/administration/users",
+        layout: MainLayout,
+        component: Users,
+      })}
+      {privateRoute({
+        path: "/administration",
         layout: MainLayout,
         component: Users,
       })}

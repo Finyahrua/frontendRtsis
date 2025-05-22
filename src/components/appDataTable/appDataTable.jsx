@@ -611,53 +611,6 @@ const AppDataTable = ({
     </tbody>
   );
 
-  // const BuildBody = () => {
-  //   return (
-  //     <tbody>
-  //       {filteredData
-  //         .slice(
-  //           (currentPageNo - 1) * rowsPerPage,
-  //           (currentPageNo - 1) * rowsPerPage + rowsPerPage
-  //         )
-  //         .map((item, index) => (
-  //           <React.Fragment key={`fragment-${item.id || index}`}>
-  //             <tr key={`tr-item-${item.id || index}`}>
-  //               {visibleColumns.map((col, _index) => (
-  //                 <td
-  //                   key={`td-row-${item.id || index}-col-${_index}`}
-  //                   className={
-  //                     "text-align-" +
-  //                     (Object.prototype.hasOwnProperty.call(col, "options")
-  //                       ? col.options.align ?? "left"
-  //                       : "left")
-  //                   }
-  //                 >
-  //                   {item[col.name] ?? ""}
-  //                 </td>
-  //               ))}
-  //               {BuildActions(index, item)}
-  //             </tr>
-  //             <tr key={`tr-divider-${item.id || index}`}>
-  //               <td
-  //                 key={`td-divider-${item.id || index}`}
-  //                 colSpan={
-  //                   actions !== null || action !== null
-  //                     ? visibleColumns.length + 1
-  //                     : visibleColumns.length
-  //                 }
-  //               >
-  //                 <div
-  //                   key={`tr-td-divider-${item.id || index}`}
-  //                   className="divider"
-  //                 ></div>
-  //               </td>
-  //             </tr>
-  //           </React.Fragment>
-  //         ))}
-  //     </tbody>
-  //   );
-  // };
-
   const BuildTableFooter = () => {
     return (
       <div className="table-footer">

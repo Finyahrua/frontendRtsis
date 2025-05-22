@@ -26,57 +26,52 @@ const UserList = () => {
 
   const columns = [
     {
-      name: "EMAIL",
+      name: "email",
       label: "Email",
     },
     {
-      name: "FIRST_NAME",
+      name: "firstName",
       label: "First Name",
     },
     {
-      name: "MIDDLE_NAME",
+      name: "middleName",
       label: "Middle Name",
     },
     {
-      name: "LAST_NAME",
+      name: "lastName",
       label: "Last Name",
     },
-    {
-      name: "INSTITUTION_NAME",
-      label: "Institution Name",
-    },
-    {
-      name: "ROLE_NAME",
-      label: "Role",
-    },
+    // {
+    //   name: "roles",
+    //   label: "Role",
+    //   options: {
+    //     render: (_value, row) => row.roles.map((role) => role.name).join(", "),
+    //   },
+    // },
 
-    {
-      name: "PHONE_NUMBER",
-      label: "Mobile Number",
-    },
-    {
-      name: "STATUSDISPLAY",
-      label: "Status",
-      options: {
-        align: "left",
-        render: (value) => {
-          const bgMap = {
-            ACTIVE: "#4caf50",
-            INACTIVE: "#727E73FF",
-          };
-          return (
-            <Chip
-              label={value}
-              size="small"
-              style={{
-                backgroundColor: bgMap[value] || "#ccc",
-                color: "#fff", // or choose per‐status
-              }}
-            />
-          );
-        },
-      },
-    },
+    // {
+    //   name: "STATUSDISPLAY",
+    //   label: "Status",
+    //   options: {
+    //     align: "left",
+    //     render: (value) => {
+    //       const bgMap = {
+    //         ACTIVE: "#4caf50",
+    //         INACTIVE: "#727E73FF",
+    //       };
+    //       return (
+    //         <Chip
+    //           label={value}
+    //           size="small"
+    //           style={{
+    //             backgroundColor: bgMap[value] || "#ccc",
+    //             color: "#fff", // or choose per‐status
+    //           }}
+    //         />
+    //       );
+    //     },
+    //   },
+    // },
   ];
 
   const translateStatus = (status) => {

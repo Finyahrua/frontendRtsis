@@ -9,7 +9,6 @@ export const postLogin = async (payload) => {
 
     return res;
   } catch (e) {
-    console.log("error om=n login", e);
     throw new Error(e);
   }
 };
