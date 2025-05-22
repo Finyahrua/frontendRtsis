@@ -1,7 +1,7 @@
 import LogoutIcon from "@mui/icons-material/LogoutRounded";
 import MenuIcon from "@mui/icons-material/MenuRounded";
 import { IconButton, Tooltip } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { showNavbar } from "../../app/slices/commonSlice";
 import BreadCrumbs from "../breadcrumbs.jsx";
@@ -10,6 +10,10 @@ import "./header.css";
 const Header = () => {
   const { navbarVisibility } = useSelector(({ common }) => common);
   const dispatch = useDispatch();
+
+   useEffect(() => {
+      
+    }, [dispatch]);
 
   return (
     <div className="header">
@@ -32,7 +36,8 @@ const Header = () => {
         <Tooltip title="Logout">
           <IconButton
             onClick={() => {
-              console.log("logout");
+              localStorage.clear();
+              window.location.replace("/login");
             }}
           >
             <LogoutIcon color="primary" />
