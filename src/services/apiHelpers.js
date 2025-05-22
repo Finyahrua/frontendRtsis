@@ -8,6 +8,7 @@ export const postRequest = async ({ url, payload = null, reqOptions = {} }) => {
       ...reqOpts,
       ...reqOptions,
     });
+
     return response;
   } catch (error) {
     throw new Error(error.message);

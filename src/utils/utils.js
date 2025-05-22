@@ -10,22 +10,14 @@ export const createSliceWithThunks = buildCreateSlice({
 });
 
 export const getAPIHeaders = (queryParams = null) => {
-  const activeSession = localStorage.getItem("activeSession")
-    ? JSON.parse(localStorage.getItem("activeSession"))
-    : null;
+  const session = JSON.parse(localStorage.getItem("activeSession") || "null");
+  const headers = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
 
-  return {
-    headers: {
-      Authorization: `Bearer ${activeSession?.TOKEN}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      // language: localStorage.getItem("currentLanguage"),
-    },
-    params: queryParams,
-    validateStatus: (status) => {
-      return status < 500;
-    },
+    ...(session?.TOKEN ? { Authorization: `Bearer ${session.TOKEN}` } : {}),
   };
+  return { headers, params: queryParams, validateStatus: (s) => s < 500 };
 };
 
 export const hasAccess = ({ type, resource }) => {
@@ -96,10 +88,8 @@ export function downloadExcel({
     [`Exported at: ${timestamp}`],
     [],
   ];
-  const header = columns.map((c) => c.label); 
-  const rows = data.map(
-    (row) => columns.map((c) => row[c.name] ?? "") 
-  );
+  const header = columns.map((c) => c.label);
+  const rows = data.map((row) => columns.map((c) => row[c.name] ?? ""));
   const sheetData = [...cover, header, ...rows];
 
   const ws = XLSX.utils.aoa_to_sheet(sheetData);
@@ -108,7 +98,7 @@ export function downloadExcel({
   ws["!merges"] = [
     {
       s: { r: 0, c: 0 },
-      e: { r: 0, c: columns.length - 1 }, 
+      e: { r: 0, c: columns.length - 1 },
     },
   ];
 

@@ -2,6 +2,7 @@
 import LockIcon from "@mui/icons-material/Lock";
 import PersonIcon from "@mui/icons-material/Person";
 import {
+  Alert,
   Button,
   CircularProgress,
   Grid,
@@ -13,8 +14,14 @@ import Paper from "@mui/material/Paper";
 import { useEffect, useState } from "react";
 import logoIcon from "../../assets/images/logo.png";
 import "./Login.css";
+import { useDispatch, useSelector } from "react-redux";
+import { doLogin, resetStateAuth } from "../../app/slices/authSlice";
+import { validate } from "validate.js";
 
 const Login = () => {
+  const dispatch = useDispatch();
+
+  const { data, status, error } = useSelector(({ auth }) => auth.login);
   const [errors, setErrors] = useState([]);
   const [formValues, setFormValues] = useState({});
 
@@ -29,14 +36,39 @@ const Login = () => {
     });
   };
 
-  useEffect(() => {
-    // redirection logic to dashboard
-  }, []);
-
-  const handleSubmit = () => {
-    window.location.replace("/dashboard");
+  const authSchema = {
+    username: {
+      presence: { allowEmpty: false },
+      numericality: false,
+    },
+    password: {
+      presence: { allowEmpty: false },
+    },
   };
 
+  useEffect(() => {
+    if (data) {
+      window.location.replace(data);
+    }
+  }, [data]);
+
+  const handleSubmit = () => {
+    //clear errors
+    dispatch(resetStateAuth());
+    //Validate the whole form onSubmit
+    let errors = validate(formValues, authSchema);
+    if (errors) {
+      setErrors(errors);
+      return;
+    }
+    //dispatch action
+    dispatch(
+      doLogin({
+        username: formValues?.username?.trim()?.toLowerCase(),
+        password: formValues.password,
+      })
+    );
+  };
   return (
     <div className={"root"}>
       <Paper className={"wrapper"}>
@@ -49,33 +81,32 @@ const Login = () => {
             handleSubmit(formValues);
           }}
         >
-          {/* show an error for the case o f login errors */}
-          {/* {error?.message && (
+          {error?.message && (
             <Alert
               severity="error"
               style={{ marginBottom: "1rem" }}
-              onClose={() => console.log("closing alert")}
+              onClose={() => dispatch(resetStateAuth())}
             >
               <Typography className="snackbar-text">{error.message}</Typography>
             </Alert>
-          )} */}
+          )}
 
           <Grid container spacing={1}>
             <Grid item md={6}>
               <p style={{ fontSize: "1.5em" }}> Login Form </p>
 
               <TextField
-                error={errors["email"] ? true : false}
-                helperText={errors["email"] ? errors.email[0] : null}
+                error={errors["username"] ? true : false}
+                helperText={errors["username"] ? errors.username[0] : null}
                 type="text"
                 variant="outlined"
                 margin="dense"
-                label="Email"
-                name="email"
-                id="signin-email"
+                label="Username"
+                name="username"
+                id="signin-username"
                 classes={{ root: "adornedStart" }}
                 fullWidth
-                value={formValues.email || ""}
+                value={formValues.username || ""}
                 onChange={handleChange}
                 style={{
                   width: "90%",
