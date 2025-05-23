@@ -165,8 +165,10 @@ const ResetPassword = () => {
                 align="center"
                 style={{ fontWeight: "bold" }}
               >
-                {/* {`{"SYSTEM NAME"}`} */}
-                BOT SHARED SERVICES DEMO
+                 {`{"SYSTEM ALIAS"}`}
+                <br/>
+                {`{"SYSTEM NAME"}`}
+                {/* BOT SHARED SERVICES DEMO */}
               </Typography>
             </Grid>
           </Grid>
