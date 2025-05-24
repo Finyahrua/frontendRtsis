@@ -11,7 +11,7 @@ export const getRoles = async (params) => {
 
 export const postRole = async (payload) => {
   try {
-    const res = await postRequest({ url: "roles", payload: payload });
+    const res = await postRequest({ url: "api/roles", payload: payload });
     return res;
   } catch (error) {
     throw new Error(error.message);
@@ -21,9 +21,8 @@ export const postRole = async (payload) => {
 export const putRole = async ({ id, payload }) => {
   try {
     const res = await putRequest({
-      url: "roles",
-      payload: payload,
-      query: { ROLE_ID: id },
+      url: "api/roles/"+id,
+      payload: payload
     });
     return res;
   } catch (error) {

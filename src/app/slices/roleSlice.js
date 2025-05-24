@@ -89,12 +89,18 @@ export const authSlice = createSliceWithThunks({
         },
         fulfilled: (state, { payload }) => {
           const { status, data } = payload;
-          if (status === 200) {
-            let { status, data: respObj } = data;
-            if (status === "error") {
-              state.post.error = { message: respObj };
-            } else if (status === "success") {
-              state.post.data = respObj;
+          if (status === 200 || status === 201) {
+            let { status, code, data: respObj } = data;
+            // if (status === "error") {
+            //   state.post.error = { message: respObj };
+            // } else if (status === "success") {
+            //   state.post.data = respObj;
+            // }
+
+            if (code === 200 || code === 201) {
+              state.post.data = data?.message || "Successful";
+            } else {
+              state.post.error = { message: data?.message || "Failed to register" };
             }
           } else {
             state.post.error = {
@@ -125,12 +131,20 @@ export const authSlice = createSliceWithThunks({
         fulfilled: (state, { payload }) => {
           const { status, data } = payload;
           if (status === 200) {
-            let { status, data: respObj } = data;
-            if (status === "error") {
-              state.put.error = { message: respObj };
-            } else if (status === "success") {
-              state.put.data = respObj;
+            let { status, code, data: respObj } = data;
+            // if (status === "error") {
+            //   state.put.error = { message: respObj };
+            // } else if (status === "success") {
+            //   state.put.data = respObj;
+            // }
+
+            if (code === 200 || code === 201 || code === 202) {
+              state.put.data = data?.message || "Successful";
+            } else {
+              state.put.error = { message: data?.message || "Failed to update" };
             }
+
+
           } else {
             state.put.error = {
               message: data?.message || "An error occurred",

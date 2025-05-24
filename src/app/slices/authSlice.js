@@ -73,9 +73,10 @@ export const authSlice = createSliceWithThunks({
         },
         fulfilled: (state, { payload }) => {
           const { status, data } = payload;
+          // alert(JSON.stringify(data))
           if (status === 200) {
             let { code, data: respObj } = data;
-            alert(JSON.stringify(respObj))
+            //alert(JSON.stringify(respObj))
             if (code === "error") {
               state.login.error = { message: respObj };
             } else if (code === 200) {

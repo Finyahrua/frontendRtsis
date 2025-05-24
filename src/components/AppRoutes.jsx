@@ -7,6 +7,8 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import MainLayout from "../layout/MainLayout";
 import Reports from "../pages/Reports/ReportsList";
 import Users from "../pages/Users/UserList";
+import Roles from "../pages/Roles/RoleList";
+import Permissions from "../pages/Permissions/PermissionList";
 import ResetPassword from "../pages/Login/ResetPassword";
 import Components from "../pages/Components";
 import Forms from "../pages/Forms/Forms";
@@ -157,6 +159,16 @@ const AppRoutes = () => {
         path: "/administration/users",
         layout: MainLayout,
         component: Users,
+      })}
+      {privateRoute({
+        path: "/administration/roles",
+        layout: MainLayout,
+        component: Roles,
+      })}
+      {privateRoute({
+        path: "/administration/permissions",
+        layout: MainLayout,
+        component: Permissions,
       })}
       {privateRoute({
         path: "/administration",

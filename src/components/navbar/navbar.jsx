@@ -53,7 +53,8 @@ const Navbar = (props) => {
       icon: <IconAdministration />,
       items: [
         { name: "Users", link: "/administration/users", icon: <IconPeople /> },
-        { name: "Roles", link: "/roles", icon: <IconRoles /> },
+        { name: "Roles", link: "/administration/roles", icon: <IconRoles /> },
+        { name: "Permissions", link: "/administration/permissions", icon: <IconRoles /> },
         {
           name: "Institutions",
           link: "/institutions",
@@ -85,7 +86,7 @@ const Navbar = (props) => {
     <div className={`navbar ${navbarVisibility ? "visible" : ""}`}>
       <div className="navbar-header">
         <img id="logo" src={logo} alt="BOT" />
-        <span id="title">BSSD</span>
+        <span id="title">{`{"SYSTEM ALIAS"}`}</span>
 
         <div className="navbar-close">
           <IconButton onClick={handleCloseNav}>
