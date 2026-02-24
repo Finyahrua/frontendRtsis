@@ -1,15 +1,16 @@
-import React from "react";
+import React, { useEffect } from "react";
+import gsap from "gsap";
 import {
   Grid,
   Card,
   CardContent,
   Typography,
+  Box,
   Table,
   TableHead,
   TableRow,
   TableCell,
   TableBody,
-  Box,
 } from "@mui/material";
 import {
   LineChart,
@@ -25,150 +26,153 @@ import {
   Pie,
   Cell,
   ResponsiveContainer,
-  AreaChart,
-  Area,
-  RadarChart,
-  Radar,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  ComposedChart,
-  ScatterChart,
-  Scatter,
 } from "recharts";
+import "./Dashboard.css";
 
 const Dashboard = () => {
+  /* ===== Supervisory KPIs ===== */
   const kpiData = [
-    { label: "Total Transactions", value: 12543 },
-    { label: "Avg Approval Time", value: "2.4h" },
-    { label: "Uptime %", value: "99.98%" },
+    { label: "Active FSPs", value: 124 },
+    { label: "Avg Liquidity Ratio", value: "32.4%" },
+    { label: "Avg Capital Adequacy", value: "18.9%" },
+    { label: "NOP Breaches", value: 3 },
   ];
 
-  const timeseriesData = [
-    { date: "2025-04-18", volume: 9800 },
-    { date: "2025-04-19", volume: 11000 },
-    { date: "2025-04-20", volume: 12500 },
-    { date: "2025-04-21", volume: 13200 },
-    { date: "2025-04-22", volume: 12800 },
-    { date: "2025-04-23", volume: 14000 },
+  /* ===== Time-series Prudential Indicators ===== */
+  const prudentialTrend = [
+    { period: "Jan", liquidity: 30.2, capital: 18.1 },
+    { period: "Feb", liquidity: 31.5, capital: 18.4 },
+    { period: "Mar", liquidity: 29.8, capital: 17.9 },
+    { period: "Apr", liquidity: 32.1, capital: 18.7 },
+    { period: "May", liquidity: 33.4, capital: 19.1 },
+    { period: "Jun", liquidity: 32.9, capital: 18.9 },
   ];
 
-  const feesByCategory = [
-    { category: "Accounts", value: 320 },
-    { category: "Loans", value: 210 },
-    { category: "Transfers", value: 450 },
-    { category: "Cards", value: 150 },
+  /* ===== FSP Sector Distribution ===== */
+  const sectorDistribution = [
+    { sector: "Banks", value: 28 },
+    { sector: "Microfinance", value: 46 },
+    { sector: "Insurance", value: 22 },
+    { sector: "Pension", value: 18 },
   ];
 
-  const marketShareData = [
-    { name: "FSP A", value: 400 },
-    { name: "FSP B", value: 300 },
-    { name: "FSP C", value: 300 },
-    { name: "FSP D", value: 200 },
+  /* ===== Asset Share ===== */
+  const assetShare = [
+    { name: "Tier 1 Banks", value: 52 },
+    { name: "Tier 2 Banks", value: 27 },
+    { name: "Tier 3 Banks", value: 12 },
+    { name: "Microfinance", value: 9 },
   ];
 
-  const topEndpoints = [
-    { endpoint: "/api/payments", errors: 23 },
-    { endpoint: "/api/auth", errors: 18 },
-    { endpoint: "/api/fees", errors: 15 },
-    { endpoint: "/api/users", errors: 12 },
-    { endpoint: "/api/reports", errors: 9 },
+  /* ===== NOP Breach Table ===== */
+  const nopBreaches = [
+    { fsp: "Bank A", breaches: 3 },
+    { fsp: "Bank B", breaches: 2 },
+    { fsp: "Bank C", breaches: 1 },
+    { fsp: "MFI D", breaches: 1 },
+    { fsp: "Bank E", breaches: 1 },
   ];
 
-  const radarData = [
-    { subject: "Speed", A: 120 },
-    { subject: "Reliability", A: 98 },
-    { subject: "Security", A: 86 },
-    { subject: "Scalability", A: 99 },
-    { subject: "Flexibility", A: 85 },
-  ];
+  const COLORS = ["#dab567", "#82ca9d", "#8884d8", "#ffc658"];
 
-  const composedData = [
-    { name: "Jan", uv: 400, pv: 240 },
-    { name: "Feb", uv: 300, pv: 456 },
-    { name: "Mar", uv: 200, pv: 139 },
-    { name: "Apr", uv: 278, pv: 390 },
-  ];
-
-  const scatterData = [
-    { x: 100, y: 200 },
-    { x: 120, y: 100 },
-    { x: 170, y: 300 },
-    { x: 140, y: 250 },
-    { x: 150, y: 400 },
-  ];
-
-  const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
+  /* GSAP entry */
+  useEffect(() => {
+    gsap.fromTo(
+      ".dashboard-card",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+    );
+  }, []);
 
   return (
-    <Box sx={{ p: 2 }}>
-      {/* KPI Cards */}
-      <Grid container spacing={2}>
+    <Box className="dashboardRoot">
+      {/* Header */}
+      <Box className="dashboardHeader">
+        <Typography className="dashboardTitle">Supervisory Overview</Typography>
+        <Typography className="dashboardUpdated">
+          Latest supervisory cycle
+        </Typography>
+      </Box>
+
+      {/* KPI */}
+      <Grid container spacing={3}>
         {kpiData.map((item) => (
-          <Grid item xs={12} sm={4} key={item.label}>
-            <Card>
+          <Grid item xs={12} sm={6} md={3} key={item.label}>
+            <Card className="dashboard-card kpiCard">
               <CardContent>
-                <Typography variant="subtitle2" color="textSecondary">
-                  {item.label}
-                </Typography>
-                <Typography variant="h5">{item.value}</Typography>
+                <Typography className="kpiLabel">{item.label}</Typography>
+                <Typography className="kpiValue">{item.value}</Typography>
               </CardContent>
             </Card>
           </Grid>
         ))}
       </Grid>
 
-      {/* Graphs */}
-      <Grid container spacing={2} sx={{ mt: 2 }}>
+      {/* Charts */}
+      <Grid container spacing={3} className="dashboardSection">
+        {/* Prudential trend */}
         <Grid item xs={12} md={6}>
-          <Card>
+          <Card className="dashboard-card">
             <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Daily Volume
+              <Typography className="chartTitle">
+                Liquidity & Capital Trend
               </Typography>
-              <ResponsiveContainer width="100%" height={250}>
-                <LineChart data={timeseriesData}>
+              <ResponsiveContainer width="100%" height={260}>
+                <LineChart data={prudentialTrend}>
                   <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" />
+                  <XAxis dataKey="period" />
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Line type="monotone" dataKey="volume" stroke="#8884d8" />
+                  <Line
+                    type="monotone"
+                    dataKey="liquidity"
+                    stroke="#8884d8"
+                    name="Liquidity %"
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="capital"
+                    stroke="#82ca9d"
+                    name="Capital %"
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
         </Grid>
 
+        {/* Sector distribution */}
         <Grid item xs={12} md={6}>
-          <Card>
+          <Card className="dashboard-card">
             <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Fees by Category
+              <Typography className="chartTitle">
+                FSP Sector Distribution
               </Typography>
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={feesByCategory}>
+              <ResponsiveContainer width="100%" height={260}>
+                <BarChart data={sectorDistribution}>
                   <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="category" />
+                  <XAxis dataKey="sector" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#82ca9d" />
+                  <Bar dataKey="value" fill="#82ca9d" name="FSP Count" />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
         </Grid>
 
+        {/* Asset share */}
         <Grid item xs={12} md={6}>
-          <Card>
+          <Card className="dashboard-card">
             <CardContent>
-              <Typography variant="h6" gutterBottom>
-                FSP Market Share
+              <Typography className="chartTitle">
+                Banking Asset Share
               </Typography>
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={260}>
                 <PieChart>
                   <Pie
-                    data={marketShareData}
+                    data={assetShare}
                     dataKey="value"
                     nameKey="name"
                     cx="50%"
@@ -176,11 +180,8 @@ const Dashboard = () => {
                     outerRadius={80}
                     label
                   >
-                    {marketShareData.map((entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={COLORS[index % COLORS.length]}
-                      />
+                    {assetShare.map((entry, index) => (
+                      <Cell key={index} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
                   <Tooltip />
@@ -190,131 +191,29 @@ const Dashboard = () => {
           </Card>
         </Grid>
 
+        {/* NOP breaches */}
         <Grid item xs={12} md={6}>
-          <Card>
+          <Card className="dashboard-card">
             <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Top 5 Error Endpoints
+              <Typography className="chartTitle">
+                Net Open Position Breaches
               </Typography>
-              <Table>
+              <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell>Endpoint</TableCell>
-                    <TableCell>Errors</TableCell>
+                    <TableCell>FSP</TableCell>
+                    <TableCell>Breaches</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {topEndpoints.map((row, idx) => (
+                  {nopBreaches.map((row, idx) => (
                     <TableRow key={idx}>
-                      <TableCell>{row.endpoint}</TableCell>
-                      <TableCell>{row.errors}</TableCell>
+                      <TableCell>{row.fsp}</TableCell>
+                      <TableCell>{row.breaches}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
-            </CardContent>
-          </Card>
-        </Grid>
-
-        {/* New Charts Below */}
-        <Grid item xs={12} md={6}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Transaction Trend (Area)
-              </Typography>
-              <ResponsiveContainer width="100%" height={250}>
-                <AreaChart data={timeseriesData}>
-                  <defs>
-                    <linearGradient
-                      id="colorVolume"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
-                      <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <Tooltip />
-                  <Area
-                    type="monotone"
-                    dataKey="volume"
-                    stroke="#8884d8"
-                    fillOpacity={1}
-                    fill="url(#colorVolume)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-
-        <Grid item xs={12} md={6}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                System Capabilities Radar
-              </Typography>
-              <ResponsiveContainer width="100%" height={250}>
-                <RadarChart outerRadius={90} data={radarData}>
-                  <PolarGrid />
-                  <PolarAngleAxis dataKey="subject" />
-                  <PolarRadiusAxis />
-                  <Radar
-                    name="Metrics"
-                    dataKey="A"
-                    stroke="#8884d8"
-                    fill="#8884d8"
-                    fillOpacity={0.6}
-                  />
-                  <Tooltip />
-                </RadarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-
-        <Grid item xs={12} md={6}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Monthly Dual Metrics
-              </Typography>
-              <ResponsiveContainer width="100%" height={250}>
-                <ComposedChart data={composedData}>
-                  <CartesianGrid stroke="#f5f5f5" />
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="pv" barSize={20} fill="#413ea0" />
-                  <Line type="monotone" dataKey="uv" stroke="#ff7300" />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-
-        <Grid item xs={12} md={6}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Error Distribution (Scatter)
-              </Typography>
-              <ResponsiveContainer width="100%" height={250}>
-                <ScatterChart>
-                  <CartesianGrid />
-                  <XAxis dataKey="x" name="Error Code" />
-                  <YAxis dataKey="y" name="Occurrences" />
-                  <Tooltip cursor={{ strokeDasharray: "3 3" }} />
-                  <Scatter name="Errors" data={scatterData} fill="#82ca9d" />
-                </ScatterChart>
-              </ResponsiveContainer>
             </CardContent>
           </Card>
         </Grid>

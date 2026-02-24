@@ -241,7 +241,7 @@ const DownloadPDFDataTable = ({
         <Page orientation="landscape" style={styles.padded}>
           <Image style={styles.imageLogo} src={logo} />
           <Text style={styles.title}>BANK OF TANZANIA</Text>
-          <Text style={styles.subtitle}>{`===SYSTEM NAME===`}</Text>
+          <Text style={styles.subtitle}>RTSIS</Text>
           <Table>
             <TableRowNoLine>
               <TableCell>

@@ -106,3 +106,10 @@ export function downloadExcel({
   XLSX.utils.book_append_sheet(wb, ws, "Report");
   XLSX.writeFile(wb, `${fileName}.xlsx`);
 }
+
+export const formatNumber = (value) => {
+  if (value === null || value === undefined || value === "") return "";
+  const num = Number(value);
+  if (isNaN(num)) return value;
+  return num.toLocaleString();
+};

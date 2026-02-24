@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import LockIcon from "@mui/icons-material/Lock";
 import PersonIcon from "@mui/icons-material/Person";
 import {
@@ -9,26 +8,33 @@ import {
   InputAdornment,
   TextField,
   Typography,
+  Paper,
 } from "@mui/material";
-import Paper from "@mui/material/Paper";
-import { useEffect, useState } from "react";
-import logoIcon from "../../assets/images/logo.png";
-import "./Login.css";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { doLogin, resetStateAuth } from "../../app/slices/authSlice";
 import { validate } from "validate.js";
+import gsap from "gsap";
+import logoIcon from "../../assets/images/logo.png";
+import "./Login.css";
 
 const Login = () => {
   const dispatch = useDispatch();
-
   const { data, status, error } = useSelector(({ auth }) => auth.login);
+
   const [errors, setErrors] = useState([]);
   const [formValues, setFormValues] = useState({});
 
+  const panelRef = useRef(null);
+  const itemsRef = useRef([]);
+  itemsRef.current = [];
+  const addItem = (el) =>
+    el && !itemsRef.current.includes(el) && itemsRef.current.push(el);
+
   const handleChange = (event) => {
     event.persist();
-    let inputName = event.target.name;
-    let inputValue = event.target.value;
+    const inputName = event.target.name;
+    const inputValue = event.target.value;
 
     setFormValues({
       ...formValues,
@@ -47,35 +53,54 @@ const Login = () => {
   };
 
   useEffect(() => {
-    if (data) {
-      window.location.replace(data);
-    }
+    if (data) window.location.replace(data);
   }, [data]);
 
+  /* GSAP entry animation */
+  useEffect(() => {
+    gsap.fromTo(
+      panelRef.current,
+      { opacity: 0, y: 30, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" },
+    );
+
+    gsap.fromTo(
+      itemsRef.current,
+      { opacity: 0, y: 15 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.4,
+        stagger: 0.08,
+        ease: "power2.out",
+        delay: 0.2,
+      },
+    );
+  }, []);
+
   const handleSubmit = () => {
-    //clear errors
     dispatch(resetStateAuth());
-    //Validate the whole form onSubmit
-    let errors = validate(formValues, authSchema);
-    if (errors) {
-      setErrors(errors);
+
+    const vErrors = validate(formValues, authSchema);
+    if (vErrors) {
+      setErrors(vErrors);
       return;
     }
-    //dispatch action
+
     dispatch(
       doLogin({
         username: formValues?.username?.trim()?.toLowerCase(),
         password: formValues.password,
-      })
+      }),
     );
   };
+
   return (
-    <div className={"root"}>
-      <Paper className={"wrapper"}>
+    <div className="loginRoot">
+      <Paper ref={panelRef} className="loginPanel" elevation={0}>
         <form
-          autocomplete="off"
-          id="user-login-form"
-          className={"loginForm"}
+          autoComplete="off"
+          className="loginFormModern"
           onSubmit={(e) => {
             e.preventDefault();
             handleSubmit(formValues);
@@ -84,115 +109,95 @@ const Login = () => {
           {error?.message && (
             <Alert
               severity="error"
-              style={{ marginBottom: "1rem" }}
+              className="loginAlert"
               onClose={() => dispatch(resetStateAuth())}
             >
               <Typography className="snackbar-text">{error.message}</Typography>
             </Alert>
           )}
 
-          <Grid container spacing={1}>
-            <Grid item md={6}>
-              <p style={{ fontSize: "1.5em" }}> Login Form </p>
+          <Grid container spacing={2}>
+            <Grid item xs={12} ref={addItem} className="brandBlock">
+              <div className="brandLogoWrap">
+                <img src={logoIcon} alt="logo" className="brandLogo" />
+              </div>
+              <Typography className="brandTitle">Welcome to RTSIS</Typography>
+              <Typography className="brandSubtitle">
+                Sign in to your account
+              </Typography>
+            </Grid>
 
+            <Grid item xs={12} ref={addItem}>
               <TextField
                 error={errors["username"] ? true : false}
                 helperText={errors["username"] ? errors.username[0] : null}
                 type="text"
                 variant="outlined"
-                margin="dense"
                 label="Username"
                 name="username"
-                id="signin-username"
-                classes={{ root: "adornedStart" }}
                 fullWidth
                 value={formValues.username || ""}
                 onChange={handleChange}
-                style={{
-                  width: "90%",
-                  marginTop: "2rem",
-                  marginBottom: "10px",
-                }}
+                className="modernField"
                 InputProps={{
                   startAdornment: (
-                    <InputAdornment style={{ margin: "1px" }} position="start">
-                      <PersonIcon style={{ color: "grey" }} />
+                    <InputAdornment position="start">
+                      <PersonIcon className="fieldIcon" />
                     </InputAdornment>
                   ),
                 }}
               />
+            </Grid>
 
+            <Grid item xs={12} ref={addItem}>
               <TextField
                 error={errors["password"] ? true : false}
                 helperText={errors["password"] ? errors.password[0] : null}
-                id="signin-password"
                 type="password"
-                margin="dense"
                 variant="outlined"
                 label="Password"
                 name="password"
                 fullWidth
                 value={formValues.password || ""}
                 onChange={handleChange}
-                classes={{ root: "adornedStart" }}
-                style={{
-                  width: "90%",
-                  marginBottom: "2rem",
-                }}
+                className="modernField"
                 InputProps={{
                   startAdornment: (
-                    <InputAdornment style={{ margin: "1px" }} position="start">
-                      <LockIcon style={{ color: "grey" }} />
+                    <InputAdornment position="start">
+                      <LockIcon className="fieldIcon" />
                     </InputAdornment>
                   ),
                 }}
               />
+            </Grid>
 
+            <Grid item xs={12} ref={addItem}>
               <Button
-                id="signin-button"
                 type="submit"
-                color="primary"
-                size="medium"
                 variant="contained"
                 fullWidth
-                style={{
-                  width: "90%",
-                  marginBottom: "2rem",
-                }}
+                className="loginButton"
               >
                 {status === "loading" ? (
                   <CircularProgress size={20} />
                 ) : (
-                  "Log in"
+                  "Login"
                 )}
               </Button>
-
-              <p>
-                Forgot Password? &nbsp;
-                <a href="/reset-password" style={{ textDecoration: "none" }}>
-                  Reset here
-                </a>
-              </p>
             </Grid>
-            <Grid item md={6} style={{ borderLeft: "3px solid lightGrey" }}>
-              <div className={"logo"}>
-                <img src={logoIcon} alt={"logo"} className={"logoImg"} />
-              </div>
-              <Typography
-                id="signin-form-title"
-                variant="h3"
-                align="center"
-                style={{ fontWeight: "bold" }}
-              >
-                {`{"SYSTEM ALIAS"}`}
-                <br/>
-                {`{"SYSTEM NAME"}`}
-                {/* BOT SHARED SERVICES DEMO */}
+
+            <Grid item xs={12} ref={addItem} className="forgotRow">
+              <Typography variant="body1">
+                Forgot Password? <a href="/reset-password">Reset here</a>
               </Typography>
             </Grid>
           </Grid>
         </form>
       </Paper>
+
+      <Typography className="loginFooter">
+        © {new Date().getFullYear()} Bank of Tanzania
+      </Typography>
     </div>
   );
 };

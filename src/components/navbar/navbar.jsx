@@ -86,7 +86,7 @@ const Navbar = (props) => {
     <div className={`navbar ${navbarVisibility ? "visible" : ""}`}>
       <div className="navbar-header">
         <img id="logo" src={logo} alt="BOT" />
-        <span id="title">{`{"SYSTEM ALIAS"}`}</span>
+        <span id="title">RTSIS</span>
 
         <div className="navbar-close">
           <IconButton onClick={handleCloseNav}>

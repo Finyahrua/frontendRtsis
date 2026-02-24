@@ -1,0 +1,63 @@
+
+.dashboardRoot {
+  padding: 8px 4px 20px 4px;
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.dashboardTitle {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: #1f2937;
+}
+
+.dashboardUpdated {
+  font-size: 0.8rem !important;
+  color: #6b7280;
+}
+
+.dashboardSection {
+  margin-top: 12px !important;
+}
+
+.dashboard-card {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.kpiCard {
+  padding: 4px 2px;
+}
+
+.kpiLabel {
+  font-size: 0.78rem !important;
+  color: #6b7280;
+  margin-bottom: 4px !important;
+}
+
+.kpiValue {
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  color: #111827;
+}
+
+.chartTitle {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: #1f2937;
+  margin-bottom: 10px !important;
+}

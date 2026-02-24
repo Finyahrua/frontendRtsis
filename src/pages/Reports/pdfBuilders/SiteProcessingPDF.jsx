@@ -9,7 +9,7 @@ import {
 import React from "react";
 
 import moment from "moment";
-import { formatNumber } from "../../../app/utils";
+import { formatNumber } from "../../../utils/utils";
 import logo from "../../../assets/images/logo.png";
 
 const SiteProcessingPDF = ({ reportName, data, activeSession }) => {

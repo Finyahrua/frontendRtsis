@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+/* Reset Password — modernized UI only, logic unchanged */
 import LockIcon from "@mui/icons-material/Lock";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import {
@@ -8,20 +8,28 @@ import {
   InputAdornment,
   TextField,
   Typography,
+  Paper,
 } from "@mui/material";
-import Paper from "@mui/material/Paper";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logoIcon from "../../assets/images/logo.png";
+import gsap from "gsap";
 import "./Login.css";
 
 const ResetPassword = () => {
   const [errors, setErrors] = useState([]);
   const [formValues, setFormValues] = useState({});
 
+  /* GSAP refs */
+  const panelRef = useRef(null);
+  const itemsRef = useRef([]);
+  itemsRef.current = [];
+  const addItem = (el) =>
+    el && !itemsRef.current.includes(el) && itemsRef.current.push(el);
+
   const handleChange = (event) => {
     event.persist();
-    let inputName = event.target.name;
-    let inputValue = event.target.value;
+    const inputName = event.target.name;
+    const inputValue = event.target.value;
 
     setFormValues({
       ...formValues,
@@ -33,36 +41,55 @@ const ResetPassword = () => {
     // redirection logic to login after password reset
   }, []);
 
+  /* GSAP entry */
+  useEffect(() => {
+    gsap.fromTo(
+      panelRef.current,
+      { opacity: 0, y: 30, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" },
+    );
+
+    gsap.fromTo(
+      itemsRef.current,
+      { opacity: 0, y: 15 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.4,
+        stagger: 0.08,
+        ease: "power2.out",
+        delay: 0.2,
+      },
+    );
+  }, []);
+
   const handleSubmit = () => {
     window.location.replace("/login");
   };
 
   return (
-    <div className={"root"}>
-      <Paper className={"wrapper"}>
+    <div className="loginRoot">
+      <Paper ref={panelRef} className="loginPanel" elevation={0}>
         <form
-          autocomplete="off"
-          id="user-login-form"
-          className={"loginForm"}
+          autoComplete="off"
+          className="loginFormModern"
           onSubmit={(e) => {
             e.preventDefault();
             handleSubmit(formValues);
           }}
         >
-          {/* show an error for the case o f login errors */}
-          {/* {error?.message && (
-            <Alert
-              severity="error"
-              style={{ marginBottom: "1rem" }}
-              onClose={() => console.log("closing alert")}
-            >
-              <Typography className="snackbar-text">{error.message}</Typography>
-            </Alert>
-          )} */}
+          <Grid container spacing={2}>
+            <Grid item xs={12} ref={addItem} className="brandBlock">
+              <div className="brandLogoWrap">
+                <img src={logoIcon} alt="logo" className="brandLogo" />
+              </div>
+              <Typography className="brandTitle">Reset Password</Typography>
+              <Typography className="brandSubtitle">
+                Enter and confirm your new secure password
+              </Typography>
+            </Grid>
 
-          <Grid container spacing={1}>
-            <Grid item md={6}>
-              <p style={{ fontSize: "1.5em" }}> Reset Password </p>
+            <Grid item xs={12} ref={addItem}>
               <TextField
                 error={errors["newPassword"] ? true : false}
                 helperText={
@@ -70,110 +97,70 @@ const ResetPassword = () => {
                 }
                 type="password"
                 variant="outlined"
-                margin="dense"
                 label="New Password"
                 name="newPassword"
-                id="new-password"
-                classes={{ root: "adornedStart" }}
                 fullWidth
                 value={formValues.newPassword || ""}
                 onChange={handleChange}
-                style={{
-                  width: "90%",
-                  marginTop: "2rem",
-                  marginBottom: "10px",
-                }}
+                className="modernField"
                 InputProps={{
                   startAdornment: (
-                    <InputAdornment style={{ margin: "1px" }} position="start">
-                      <LockIcon style={{ color: "grey" }} />
+                    <InputAdornment position="start">
+                      <LockIcon className="fieldIcon" />
                     </InputAdornment>
                   ),
                 }}
               />
+            </Grid>
+
+            <Grid item xs={12} ref={addItem}>
               <TextField
                 error={errors["confirmPassword"] ? true : false}
                 helperText={
                   errors["confirmPassword"] ? errors.confirmPassword[0] : null
                 }
-                id="confirm-password"
                 type="password"
-                margin="dense"
                 variant="outlined"
                 label="Confirm Password"
                 name="confirmPassword"
                 fullWidth
                 value={formValues.confirmPassword || ""}
                 onChange={handleChange}
-                classes={{ root: "adornedStart" }}
-                style={{
-                  width: "90%",
-                  marginBottom: "2rem",
-                }}
+                className="modernField"
                 InputProps={{
                   startAdornment: (
-                    <InputAdornment style={{ margin: "1px" }} position="start">
-                      <LockIcon style={{ color: "grey" }} />
+                    <InputAdornment position="start">
+                      <LockIcon className="fieldIcon" />
                     </InputAdornment>
                   ),
                 }}
               />
+            </Grid>
+
+            <Grid item xs={12} ref={addItem}>
               <Button
-                id="signin-button"
                 type="submit"
-                color="primary"
-                size="medium"
                 variant="contained"
                 fullWidth
-                style={{
-                  width: "90%",
-                  marginBottom: "2rem",
-                }}
+                className="loginButton"
               >
-                {status === "loading" ? (
-                  <CircularProgress size={20} />
-                ) : (
-                  "Reset password"
-                )}
+                Reset password
               </Button>
-
-              <p>
-                <a
-                  href="/login"
-                  style={{
-                    textDecoration: "none",
-                  }}
-                >
-                  <ArrowBackIosNewIcon
-                    style={{
-                      verticalAlign: "middle",
-                      marginRight: "5px",
-                      fontSize: "0.8rem",
-                    }}
-                  />
-                  <span style={{ verticalAlign: "top" }}>Back to Login</span>
-                </a>
-              </p>
             </Grid>
-            <Grid item md={6} style={{ borderLeft: "3px solid lightGrey" }}>
-              <div className={"logo"}>
-                <img src={logoIcon} alt={"logo"} className={"logoImg"} />
-              </div>
-              <Typography
-                id="signin-form-title"
-                variant="h3"
-                align="center"
-                style={{ fontWeight: "bold" }}
-              >
-                 {`{"SYSTEM ALIAS"}`}
-                <br/>
-                {`{"SYSTEM NAME"}`}
-                {/* BOT SHARED SERVICES DEMO */}
-              </Typography>
+
+            <Grid item xs={12} ref={addItem} className="forgotRow">
+              <a href="/login" className="backLink">
+                <ArrowBackIosNewIcon className="backIcon" />
+                Back to Login
+              </a>
             </Grid>
           </Grid>
         </form>
       </Paper>
+
+      <Typography className="loginFooter">
+        © {new Date().getFullYear()} Bank of Tanzania
+      </Typography>
     </div>
   );
 };

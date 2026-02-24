@@ -1,4 +1,4 @@
-import CloseIcon from "@mui/icons-material/Close";
+import React from "react";
 import {
   Button,
   Dialog,
@@ -8,18 +8,31 @@ import {
   Divider,
 } from "@mui/material";
 import { PDFViewer } from "@react-pdf/renderer";
-import React from "react";
+import CloseIcon from "@mui/icons-material/Close";
+import { useSelector } from "react-redux";
+
 import SiteProcessingPDF from "./pdfBuilders/SiteProcessingPDF";
+import AgentsSubscribersPDF from "./pdfBuilders/AgentsSubscribersPDF";
+import GeoDistributionPOSsPDF from "./pdfBuilders/GeoDistributionPOSsPDF";
+import GeoDistributionATMsPDF from "./pdfBuilders/GeoDistributionATMsPDF";
+import DefaultPDF from "./pdfBuilders/DefaultPDF";
 
 const ReportViewDialog = ({ open, handleClose, reportName, data }) => {
+  const activeSession = useSelector((state) => state.auth?.activeSession || { USERNAME: "Unknown User" });
+  
   //builders
   const BuildPDF = () => {
     switch (reportName?.toLowerCase()) {
       case "site processing report":
-        return <SiteProcessingPDF reportName={reportName} data={data} />;
-
+        return <SiteProcessingPDF reportName={reportName} data={data} activeSession={activeSession} />;
+      case "agents and subscribers":
+        return <AgentsSubscribersPDF reportName={reportName} data={data} activeSession={activeSession} />;
+      case "geographical distribution of poss":
+        return <GeoDistributionPOSsPDF reportName={reportName} data={data} activeSession={activeSession} />;
+      case "geographical distribution of atms":
+        return <GeoDistributionATMsPDF reportName={reportName} data={data} activeSession={activeSession} />;
       default:
-        return <></>;
+        return <DefaultPDF reportName={reportName} data={data} activeSession={activeSession} />;
     }
   };
   return (
