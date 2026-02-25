@@ -61,7 +61,7 @@ body {
   position: relative;
   padding: 20px 20px 10px 20px;
   margin-left: var(--navbar-width);
-  height: 100vh;
+  max-height: 100vh;
   overflow-y: auto;
   overflow-x: hidden;
   transition: margin-left 0.1s ease-in-out;
@@ -70,7 +70,7 @@ body {
   display: flex;
   flex-direction: column;
 
-  background-image: url("/src/assets/backgroundGradient.png");
+  background-image: url("/src/assets/backgroundGradient2.png");
   background-repeat: no-repeat;
   background-size: cover;
 }
