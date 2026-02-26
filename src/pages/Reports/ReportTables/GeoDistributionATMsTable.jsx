@@ -23,7 +23,7 @@ const GeoDistributionATMsTable = ({ data, reportName }) => {
         }}>
           <TableHead>
             {/* Tier 1 Headers */}
-            <TableRow sx={{ backgroundColor: '#f9fafb' }}>
+            <TableRow sx={{ backgroundColor: '#8b7b52ff' }}>
               <TableCell align="center" rowSpan={3}><strong>S/NO</strong></TableCell>
               <TableCell align="left" rowSpan={3}><strong>GEOGRAPHICAL AREA</strong></TableCell>
               <TableCell align="center" colSpan={2}><strong>NUMBER of withdrawal<br/>Transactions</strong></TableCell>

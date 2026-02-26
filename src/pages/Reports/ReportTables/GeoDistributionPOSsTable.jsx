@@ -31,7 +31,7 @@ const GeoDistributionPOSsTable = ({ data, reportName }) => {
             </TableRow>
             
             {/* Tier 2 Headers */}
-            <TableRow sx={{ backgroundColor: '#f9fafb' }}>
+            <TableRow sx={{ backgroundColor: '#8b7b52ff' }}>
               <TableCell align="center"><strong>VOLUME (No.of<br/>Transactions)</strong></TableCell>
               <TableCell align="center"><strong>VALUE (TZS<br/>Eqv)</strong></TableCell>
               <TableCell align="center"><strong>VOLUME (No.of<br/>Transactions)</strong></TableCell>

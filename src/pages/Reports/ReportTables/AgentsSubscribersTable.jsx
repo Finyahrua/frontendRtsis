@@ -22,7 +22,7 @@ const AgentsSubscribersTable = ({ data, reportName }) => {
           '& .MuiTableRow-root:last-child .MuiTableCell-root': { borderBottom: '1px solid rgba(224, 224, 224, 1)' }
         }}>
           <TableHead>
-            <TableRow sx={{ backgroundColor: '#f9fafb' }}>
+            <TableRow sx={{ backgroundColor: '#8b7b52ff' }}>
               <TableCell align="center"><strong>S/No</strong></TableCell>
               <TableCell><strong>Nature of Transaction</strong></TableCell>
               <TableCell align="center"><strong>Total Number</strong></TableCell>

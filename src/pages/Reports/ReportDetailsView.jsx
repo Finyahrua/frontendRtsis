@@ -14,6 +14,8 @@ import DefaultTable from './ReportTables/DefaultTable';
 import AgentsSubscribersTable from './ReportTables/AgentsSubscribersTable';
 import GeoDistributionPOSsTable from './ReportTables/GeoDistributionPOSsTable';
 import GeoDistributionATMsTable from './ReportTables/GeoDistributionATMsTable';
+import IncomeStatementTable from './ReportTables/IncomeStatementTable';
+import BalanceSheetTable from './ReportTables/BalanceSheetTable';
 import ReportViewDialog from './ReportViewDialog';
 
 const fspOptions = [
@@ -71,10 +73,70 @@ const mockGeoDataGen = () => {
     return data;
 };
 
+const mockIncomeStatementDataGen = () => [
+  { 
+    sNo: '1', particular: '1. INTEREST INCOME', monthlyAmount: 6450000, yearToDate: 6450000,
+    subItems: [
+      { sNo: '2', particular: 'a. Interest - Loans, Advances & Overdraft', monthlyAmount: 3200000, yearToDate: 3200000 },
+      { sNo: '3', particular: 'b. Interest - Inter bank Loans Receivable', monthlyAmount: 1500000, yearToDate: 1500000 },
+      { sNo: '4', particular: 'c. Interest - Investments in Debt Securities', monthlyAmount: 1750000, yearToDate: 1750000 },
+      { sNo: '5', particular: 'd. Interest - Other Gov\'t Obligations', monthlyAmount: 0, yearToDate: 0 }
+    ]
+  },
+  { 
+    sNo: '9', particular: '2. INTEREST EXPENSE', monthlyAmount: 1200000, yearToDate: 1200000,
+    subItems: [
+      { sNo: '10', particular: 'a. Interest - Deposits from the Public', monthlyAmount: 900000, yearToDate: 900000 },
+      { sNo: '11', particular: 'b. Interest - Government Deposits', monthlyAmount: 300000, yearToDate: 300000 }
+    ]
+  },
+  { sNo: '17', particular: '3. NET INTEREST INCOME (1 less 2)', monthlyAmount: 5250000, yearToDate: 5250000 },
+  { 
+    sNo: '20', particular: '6. NON-INTEREST INCOME', monthlyAmount: 850000, yearToDate: 850000,
+    subItems: [
+      { sNo: '21', particular: 'a. Foreign Exchange Trading Profit / (Loss)', monthlyAmount: 400000, yearToDate: 400000 }
+    ]
+  },
+  { 
+    sNo: '31', particular: '7. NON-INTEREST EXPENSES', monthlyAmount: 2100000, yearToDate: 2100000,
+    subItems: [
+      { sNo: '32', particular: 'a. Officers\' Salaries and benefits', monthlyAmount: 1200000, yearToDate: 1200000 }
+    ]
+  },
+  { sNo: '46', particular: '8. OPERATING INCOME', monthlyAmount: 4000000, yearToDate: 4000000 },
+];
+
+const mockBalanceSheetDataGen = () => [
+  { sNo: '1', particular: '1. CASH', tshsAccts: 500000, fxAccts: 150000, tshsEqv: 350000, totalTshs: 1000000 },
+  { 
+    sNo: '2', particular: '2. BALANCES WITH BANK OF TANZANIA', tshsAccts: 2000000, fxAccts: 500000, tshsEqv: 1100000, totalTshs: 3600000,
+    subItems: [
+      { sNo: '3', particular: 'a. Statutory Minimum Reserve', tshsAccts: 1500000, fxAccts: 0, tshsEqv: 0, totalTshs: 1500000 },
+      { sNo: '4', particular: 'b. Current Account', tshsAccts: 500000, fxAccts: 500000, tshsEqv: 1100000, totalTshs: 2100000 }
+    ]
+  },
+  { 
+    sNo: '6', particular: '3. BALANCES WITH OTHER BANKS and FINANCIAL INSTITUTIONS - NET (sum a:b minus c)', tshsAccts: 800000, fxAccts: 200000, tshsEqv: 450000, totalTshs: 1450000,
+    subItems: [
+      { sNo: '7', particular: 'a. Banks In Tanzania', tshsAccts: 800000, fxAccts: 0, tshsEqv: 0, totalTshs: 800000 },
+      { 
+        sNo: '8', particular: 'b. Banks Abroad(sum i:ii)', tshsAccts: 0, fxAccts: 200000, tshsEqv: 450000, totalTshs: 650000,
+        subItems: [
+          { sNo: '9', particular: 'i)Fixed deposit/investment A/C', tshsAccts: 0, fxAccts: 150000, tshsEqv: 337500, totalTshs: 487500 },
+          { sNo: '10', particular: 'ii)Other A/C', tshsAccts: 0, fxAccts: 50000, tshsEqv: 112500, totalTshs: 162500 }
+        ]
+      }
+    ]
+  },
+  { sNo: '24', particular: '7. LOANS ADVANCES AND OVERDRAFT-NET(sum a:d minus e minus f)', tshsAccts: 12000000, fxAccts: 3000000, tshsEqv: 6750000, totalTshs: 21750000 },
+];
+
 const TABLE_REGISTRY = {
   "Agents and Subscribers": AgentsSubscribersTable,
   "Geographical Distribution of POSs": GeoDistributionPOSsTable,
   "Geographical Distribution of ATMs": GeoDistributionATMsTable,
+  "Statement of Income and Expense": IncomeStatementTable,
+  "Balance Sheet": BalanceSheetTable,
   "default": DefaultTable,
 };
 
@@ -96,12 +158,16 @@ const ReportDetailsView = ({ reportName, onBack }) => {
 
   const handleGenerate = () => {
     setLoading(true);
-    // Simulate API call to fetch report data. Return different mocks depending on report explicitly for testing
+    // Simulate API call to fetch report data
     setTimeout(() => {
       if (reportName === "Agents and Subscribers") {
         setData(mockAgentsSubscribersDataGen());
       } else if (reportName.includes("Geographical")) {
         setData(mockGeoDataGen());
+      } else if (reportName === "Statement of Income and Expense") {
+        setData(mockIncomeStatementDataGen());
+      } else if (reportName === "Balance Sheet") {
+        setData(mockBalanceSheetDataGen());
       } else {
         setData(mockDefaultDataGen());
       }
@@ -230,7 +296,9 @@ const ReportDetailsView = ({ reportName, onBack }) => {
             </Typography>
 
             {/* Dynamic Rendering of Table based on Registry Map */}
-            <TableComponent data={data} reportName={reportName} />
+            <Box sx={{ maxHeight: 'calc(100vh - 350px)', overflowY: 'auto', overflowX: 'auto', pr: 1, mt: 2 }}>
+              <TableComponent data={data} reportName={reportName} />
+            </Box>
 
           </CardContent>
         </Card>

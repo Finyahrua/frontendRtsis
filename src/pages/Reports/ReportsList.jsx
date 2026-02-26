@@ -54,6 +54,8 @@ const reportGroups = [
       "Asset Quality",
       "Earnings & Profitability",
       "Net Open Position",
+      "Balance Sheet",
+      "Statement of Income and Expense",
     ],
   },
   {

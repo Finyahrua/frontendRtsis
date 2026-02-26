@@ -15,6 +15,8 @@ import SiteProcessingPDF from "./pdfBuilders/SiteProcessingPDF";
 import AgentsSubscribersPDF from "./pdfBuilders/AgentsSubscribersPDF";
 import GeoDistributionPOSsPDF from "./pdfBuilders/GeoDistributionPOSsPDF";
 import GeoDistributionATMsPDF from "./pdfBuilders/GeoDistributionATMsPDF";
+import IncomeStatementPDF from "./pdfBuilders/IncomeStatementPDF";
+import BalanceSheetPDF from "./pdfBuilders/BalanceSheetPDF";
 import DefaultPDF from "./pdfBuilders/DefaultPDF";
 
 const ReportViewDialog = ({ open, handleClose, reportName, data }) => {
@@ -31,6 +33,10 @@ const ReportViewDialog = ({ open, handleClose, reportName, data }) => {
         return <GeoDistributionPOSsPDF reportName={reportName} data={data} activeSession={activeSession} />;
       case "geographical distribution of atms":
         return <GeoDistributionATMsPDF reportName={reportName} data={data} activeSession={activeSession} />;
+      case "statement of income and expense":
+        return <IncomeStatementPDF reportName={reportName} data={data} activeSession={activeSession} />;
+      case "balance sheet":
+        return <BalanceSheetPDF reportName={reportName} data={data} activeSession={activeSession} />;
       default:
         return <DefaultPDF reportName={reportName} data={data} activeSession={activeSession} />;
     }

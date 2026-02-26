@@ -15,7 +15,7 @@ const GeoDistributionATMsPDF = ({ reportName, data, activeSession = { USERNAME: 
     table: { display: "flex", flexDirection: "column", width: "auto", borderStyle: "solid", borderWidth: 1, borderColor: "#bfbfbf" },
     
     // Rows
-    tableHeaderRow: { flexDirection: "row", backgroundColor: "#f9fafb", borderBottomWidth: 1, borderBottomColor: "#bfbfbf", fontWeight: "bold" },
+    tableHeaderRow: { flexDirection: "row", backgroundColor: "#8b7b52ff", borderBottomWidth: 1, borderBottomColor: "#bfbfbf", fontWeight: "bold" },
     tableTierRow: { flexDirection: "row", backgroundColor: "#fcebe6", borderBottomWidth: 1, borderBottomColor: "#bfbfbf" },
     tableRow: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: "#bfbfbf" },
     
