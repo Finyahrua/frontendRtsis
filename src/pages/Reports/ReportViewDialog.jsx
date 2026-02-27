@@ -20,25 +20,69 @@ import BalanceSheetPDF from "./pdfBuilders/BalanceSheetPDF";
 import DefaultPDF from "./pdfBuilders/DefaultPDF";
 
 const ReportViewDialog = ({ open, handleClose, reportName, data }) => {
-  const activeSession = useSelector((state) => state.auth?.activeSession || { USERNAME: "Unknown User" });
-  
+  const activeSession = useSelector(
+    (state) => state.auth?.activeSession || { USERNAME: "Unknown User" },
+  );
+
   //builders
   const BuildPDF = () => {
     switch (reportName?.toLowerCase()) {
       case "site processing report":
-        return <SiteProcessingPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <SiteProcessingPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
       case "agents and subscribers":
-        return <AgentsSubscribersPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <AgentsSubscribersPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
       case "geographical distribution of poss":
-        return <GeoDistributionPOSsPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <GeoDistributionPOSsPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
       case "geographical distribution of atms":
-        return <GeoDistributionATMsPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <GeoDistributionATMsPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
       case "statement of income and expense":
-        return <IncomeStatementPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <IncomeStatementPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
       case "balance sheet":
-        return <BalanceSheetPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <BalanceSheetPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
       default:
-        return <DefaultPDF reportName={reportName} data={data} activeSession={activeSession} />;
+        return (
+          <DefaultPDF
+            reportName={reportName}
+            data={data}
+            activeSession={activeSession}
+          />
+        );
     }
   };
   return (

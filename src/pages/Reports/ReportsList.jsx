@@ -15,13 +15,13 @@ import {
   Box,
   IconButton,
   TextField,
-  InputAdornment
+  InputAdornment,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import AssessmentIcon from "@mui/icons-material/Assessment";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import InsightsIcon from "@mui/icons-material/Insights";
-import SearchIcon from '@mui/icons-material/Search';
+import SearchIcon from "@mui/icons-material/Search";
 import "./Reports.css";
 import ReportDetailsView from "./ReportDetailsView";
 
@@ -98,15 +98,16 @@ const ReportsCategories = () => {
     handleCloseModal();
   };
 
-  const filteredReports = activeGroup?.reports.filter(r => 
-    r.toLowerCase().includes(searchTerm.toLowerCase())
-  ) || [];
+  const filteredReports =
+    activeGroup?.reports.filter((r) =>
+      r.toLowerCase().includes(searchTerm.toLowerCase()),
+    ) || [];
 
   if (selectedReport) {
     return (
-      <ReportDetailsView 
-        reportName={selectedReport} 
-        onBack={() => setSelectedReport(null)} 
+      <ReportDetailsView
+        reportName={selectedReport}
+        onBack={() => setSelectedReport(null)}
       />
     );
   }
@@ -148,7 +149,7 @@ const ReportsCategories = () => {
         maxWidth="sm"
         fullWidth
         PaperProps={{
-          style: { borderRadius: 16 }
+          style: { borderRadius: 16 },
         }}
       >
         <DialogTitle className="reportDialogTitle">
@@ -177,23 +178,28 @@ const ReportsCategories = () => {
                   <SearchIcon color="action" />
                 </InputAdornment>
               ),
-              style: { borderRadius: 8, backgroundColor: '#f9fafb' }
+              style: { borderRadius: 8, backgroundColor: "#f9fafb" },
             }}
           />
           <List>
             {filteredReports.length > 0 ? (
               filteredReports.map((rpt) => (
-                <ListItemButton 
-                  key={rpt} 
+                <ListItemButton
+                  key={rpt}
                   className="reportListItem"
                   onClick={() => handleSelectReport(rpt)}
                 >
-                  <ListItemText primary={rpt} secondary="Click to open report details" />
+                  <ListItemText
+                    primary={rpt}
+                    secondary="Click to open report details"
+                  />
                 </ListItemButton>
               ))
             ) : (
               <Box p={3} textAlign="center">
-                <Typography color="textSecondary">No reports match your search</Typography>
+                <Typography color="textSecondary">
+                  No reports match your search
+                </Typography>
               </Box>
             )}
           </List>

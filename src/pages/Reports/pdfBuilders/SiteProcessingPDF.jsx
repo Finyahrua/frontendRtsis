@@ -396,7 +396,7 @@ const SiteProcessingPDF = ({ reportName, data, activeSession }) => {
                               (key === "counterfeit"
                                 ? "0"
                                 : counter?.number * counter?.value
-                              )?.toString() || ""
+                              )?.toString() || "",
                             )}
                           </TableCellRightAlign>
                         </TableRowNoLine>
@@ -426,7 +426,7 @@ const SiteProcessingPDF = ({ reportName, data, activeSession }) => {
                               (key === "counterfeit"
                                 ? "0"
                                 : counter?.number * counter?.value
-                              )?.toString() || ""
+                              )?.toString() || "",
                             )}
                           </TableCellRightAlign>
                         </TableRowNoLine>
@@ -451,7 +451,7 @@ const SiteProcessingPDF = ({ reportName, data, activeSession }) => {
                             _totalPieces += parseInt(c?.number);
                           });
                           return _totalPieces;
-                        })()
+                        })(),
                       )}
                     </TableCellCenterAlign>
                     <TableCellRightAlign>
@@ -467,7 +467,7 @@ const SiteProcessingPDF = ({ reportName, data, activeSession }) => {
                             _totalValue += c?.number * c?.value;
                           });
                           return _totalValue;
-                        })()
+                        })(),
                       )}
                     </TableCellRightAlign>
                   </TableRowNoLine>
@@ -509,7 +509,7 @@ const SiteProcessingPDF = ({ reportName, data, activeSession }) => {
                     }
                   }
                   return _totalPieces;
-                })()
+                })(),
               )}
             </TableCellCenterAlign>
             <TableCellRightAlign>
@@ -537,7 +537,7 @@ const SiteProcessingPDF = ({ reportName, data, activeSession }) => {
                     }
                   }
                   return _total;
-                })()
+                })(),
               )}
             </TableCellRightAlign>
           </TableRowNoLine>

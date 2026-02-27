@@ -1,4 +1,3 @@
-
 const GeneralLayout = ({ children }) => {
   return (
     <>

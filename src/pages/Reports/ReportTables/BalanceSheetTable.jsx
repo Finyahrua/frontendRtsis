@@ -1,46 +1,92 @@
-import React, { Fragment } from 'react';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Typography, Box } from '@mui/material';
+import React, { Fragment } from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Typography,
+  Box,
+} from "@mui/material";
 
 const BalanceSheetRow = ({ row, depth = 0 }) => {
   const isTopLevel = depth === 0;
   // Dynamic indentation mapping the depth
-  const indent = depth * 24; 
+  const indent = depth * 24;
 
   return (
     <Fragment>
       <TableRow hover>
-        <TableCell align="center" sx={{ fontWeight: isTopLevel ? 'bold' : 'normal' }}>
+        <TableCell
+          align="center"
+          sx={{ fontWeight: isTopLevel ? "bold" : "normal" }}
+        >
           {row.sNo}
         </TableCell>
-        
-        <TableCell align="left" sx={{ 
-          fontWeight: isTopLevel ? 'bold' : 'normal',
-          paddingLeft: `${16 + indent}px !important` 
-        }}>
+
+        <TableCell
+          align="left"
+          sx={{
+            fontWeight: isTopLevel ? "bold" : "normal",
+            paddingLeft: `${16 + indent}px !important`,
+          }}
+        >
           {row.particular || row.particulars}
         </TableCell>
-        
-        <TableCell align="right" sx={{ fontWeight: isTopLevel ? 'bold' : 'normal' }}>
-          {row.tshsAccts?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || "0.00"}
-        </TableCell>
-        
-        <TableCell align="right" sx={{ fontWeight: isTopLevel ? 'bold' : 'normal' }}>
-          {row.fxAccts?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || "0.00"}
-        </TableCell>
-        
-        <TableCell align="right" sx={{ fontWeight: isTopLevel ? 'bold' : 'normal' }}>
-          {row.tshsEqv?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || "0.00"}
+
+        <TableCell
+          align="right"
+          sx={{ fontWeight: isTopLevel ? "bold" : "normal" }}
+        >
+          {row.tshsAccts?.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }) || "0.00"}
         </TableCell>
 
-        <TableCell align="right" sx={{ fontWeight: isTopLevel ? 'bold' : 'normal' }}>
-          {row.totalTshs?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || "0.00"}
+        <TableCell
+          align="right"
+          sx={{ fontWeight: isTopLevel ? "bold" : "normal" }}
+        >
+          {row.fxAccts?.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }) || "0.00"}
+        </TableCell>
+
+        <TableCell
+          align="right"
+          sx={{ fontWeight: isTopLevel ? "bold" : "normal" }}
+        >
+          {row.tshsEqv?.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }) || "0.00"}
+        </TableCell>
+
+        <TableCell
+          align="right"
+          sx={{ fontWeight: isTopLevel ? "bold" : "normal" }}
+        >
+          {row.totalTshs?.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }) || "0.00"}
         </TableCell>
       </TableRow>
 
       {/* Recursively render child items if they exist */}
-      {row.subItems && row.subItems.length > 0 && row.subItems.map((subItem, idx) => (
-        <BalanceSheetRow key={`sub-${row.sNo}-${idx}`} row={subItem} depth={depth + 1} />
-      ))}
+      {row.subItems &&
+        row.subItems.length > 0 &&
+        row.subItems.map((subItem, idx) => (
+          <BalanceSheetRow
+            key={`sub-${row.sNo}-${idx}`}
+            row={subItem}
+            depth={depth + 1}
+          />
+        ))}
     </Fragment>
   );
 };
@@ -49,7 +95,9 @@ const BalanceSheetTable = ({ data, reportName }) => {
   if (!data || data.length === 0) {
     return (
       <Box p={3} textAlign="center">
-        <Typography color="textSecondary">No data available for {reportName}.</Typography>
+        <Typography color="textSecondary">
+          No data available for {reportName}.
+        </Typography>
       </Box>
     );
   }

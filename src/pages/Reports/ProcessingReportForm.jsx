@@ -41,7 +41,7 @@ const ProcessingReportForm = ({
           message: errorUsers.message || "An error occurred",
           timeout: 3000,
           type: "error",
-        })
+        }),
       );
     }
   }, [errorUsers]);
@@ -68,7 +68,7 @@ const ProcessingReportForm = ({
                 getOptionLabel={(option) => option.BRANCH_SHORT}
                 value={
                   [{ BRANCHID: "000", BRANCH_SHORT: "ALL SITES" }].find(
-                    (b) => b.BRANCHID === formValues?.site
+                    (b) => b.BRANCHID === formValues?.site,
                   ) || null
                 }
                 onChange={(e, value) => {
